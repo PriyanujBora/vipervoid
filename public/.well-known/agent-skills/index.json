@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agentskills.io/schemas/v0.2.0/discovery.json",
+  "skills": [
+    {
+      "name": "vipervoid",
+      "type": "skill-md",
+      "description": "Run 542 local file, PDF, image, SVG, data, developer, and unit utilities offline via the vipervoid CLI or MCP server.",
+      "url": "/.well-known/agent-skills/vipervoid/SKILL.md",
+      "digest": "sha256:12ea9c41157e06cd11f579140571667152348d4684d46c520557c2f72dc31049"
+    }
+  ]
+}

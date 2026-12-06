@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.priyanujbora/vipervoid",
+  "title": "vipervoid local utilities",
+  "description": "Local-first MCP server for 542 PDF, image, SVG, data, developer, crypto, and unit utilities running entirely on your device.",
+  "version": "1.0.0",
+  "websiteUrl": "https://vipervoid.com",
+  "repository": {
+    "url": "https://github.com/PriyanujBora/vipervoid",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "vipervoid",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

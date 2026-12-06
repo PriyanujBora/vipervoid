@@ -1,0 +1,30 @@
+# vipervoid
+
+> Local-first utility workbench of 542 tools for files, PDFs, images, SVG, data transforms, cryptography, code formatting, and unit conversions. All execution happens on the user device.
+
+## Agent Interfaces
+
+- [Agent Integration & CLI/MCP Guide](/agents/): Install commands, progressive MCP server setup (`stdio` and streamable HTTP), and schema conventions.
+- [Agent Skills Discovery](/.well-known/agent-skills/index.json): RFC 8615 / Agent Skills v0.2.0 manifest with SHA-256 digest.
+- [Full Tool Catalog](/catalog/): Interactive filterable directory of all 542 tools.
+
+## CLI & MCP Usage
+
+- Search tools cleanly without loading 542 schemas: `vipervoid find "<query>"` or MCP `find_tools`
+- Inspect JSON schema & defaults before executing: `vipervoid info <tool-id>` or MCP `describe_tools`
+- Execute locally on device: `vipervoid run <tool-id> --file input.pdf --opt ...` or MCP `run_tool`
+
+## Categories
+
+- **Images** (91 tools): [Photo Editor](/tools/photo-editor/), [Screenshot Studio](/tools/screenshot-studio/), [Image Compressor](/tools/image-compress/), [Image Converter](/tools/image-convert/), [Image Resizer](/tools/image-resize/)
+- **Developer** (75 tools): [Image to Base64](/tools/image-to-base64/), [Regex Tester](/tools/regex-tester/), [Diff Checker](/tools/diff-checker/), [Regex Patterns](/tools/regex-library/), [Base64 Encoder](/tools/base64/)
+- **PDF** (61 tools): [Images to PDF](/tools/images-to-pdf/), [PDF to Images](/tools/pdf-to-images/), [Extract PDF Images](/tools/pdf-images/), [PDF Studio](/tools/pdf-studio/), [Compress PDF](/tools/pdf-compress/)
+- **Design** (29 tools): [SVG to PNG](/tools/svg-to-png/), [Color Picker](/tools/color-tools/), [Contrast Checker](/tools/contrast-checker/), [CSS clamp() Generator](/tools/clamp-generator/), [px ⇄ rem / em Converter](/tools/px-to-rem/)
+- **Media** (39 tools): [GIF Frame Extractor](/tools/gif-frames/), [Webcam Photo](/tools/webcam-photo/), [Tone Generator](/tools/tone-generator/), [White / Pink / Brown Noise](/tools/noise-generator/), [Metronome](/tools/metronome/)
+- **Data** (38 tools): [CSV Studio](/tools/csv-studio/), [JSON Studio](/tools/json-studio/), [CSV Analyzer](/tools/csv-analyzer/), [CSV Cleaner](/tools/csv-cleaner/), [CSV Charts](/tools/csv-chart/)
+- **Security** (19 tools): [JWT Decoder](/tools/jwt-decoder/), [Hash Generator](/tools/hash-generator/), [UUID Generator](/tools/uuid-generator/), [JWT Generator / Signer](/tools/jwt-generator/), [Random String Generator](/tools/random-string/)
+- **Files** (15 tools): [MIME Type Lookup](/tools/mime-lookup/), [Hex Viewer](/tools/hex-viewer/), [File Hash / Checksum](/tools/file-hash/), [File Inspector](/tools/file-inspector/), [ZIP Extractor](/tools/zip-tool/)
+- **Utilities** (78 tools): [Unix Timestamp](/tools/unix-timestamp/), [Unit Converter](/tools/unit-converter/), [Compound Interest](/tools/compound-interest/), [QR Code Generator](/tools/qr-generator/), [Length Converter](/tools/length-converter/)
+- **Text** (60 tools): [camelCase](/tools/camel-case/), [PascalCase](/tools/pascal-case/), [snake_case](/tools/snake-case/), [kebab-case](/tools/kebab-case/), [Slug Generator](/tools/slug-generator/)
+- **Social** (17 tools): [Open Graph Image (1200×630)](/tools/og-image-maker/), [Social Image Maker](/tools/social-image-maker/), [Social Character Counter](/tools/social-character-counter/), [Caption Formatter](/tools/caption-formatter/), [Social Image Resizer](/tools/social-image-resizer/)
+- **Business** (20 tools): [Invoice Generator](/tools/invoice-generator/), [Receipt Generator](/tools/receipt-generator/), [Quote / Estimate Generator](/tools/quote-generator/), [Simple Bill Generator](/tools/bill-generator/), [Expense Report](/tools/expense-report/)

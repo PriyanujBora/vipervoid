@@ -1,0 +1,22 @@
+.crop-preview { display: grid; gap: 8px; min-width: 0; }
+.crop-stage { position: relative; inline-size: min(100%, 850px, calc(53vh * var(--crop-aspect))); aspect-ratio: var(--crop-aspect); margin: 0 auto; background: oklch(0.12 0.003 264); }
+.crop-media, .crop-masks { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.crop-media > :is(video, img, canvas) { position: absolute; left: 50%; top: 50%; display: block; object-fit: fill; max-width: none; max-height: none; }
+.crop-shade, .crop-outline { position: absolute; }
+.crop-shade { box-shadow: 0 0 0 9999px var(--scrim); }
+.crop-outline { outline: 2px solid #fff; box-shadow: 0 0 0 3px rgba(10, 16, 12, 0.72); }
+.crop-move, .crop-handle { position: absolute; border: 0; padding: 0; background: transparent; touch-action: none; }
+.crop-move { inset: 0; cursor: move; }
+.crop-handle { z-index: 1; width: 36px; height: 36px; transform: translate(-50%, -50%); }
+.crop-handle::after { position: absolute; content: ''; inset: 50% auto auto 50%; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 2px; border: 1px solid rgba(10, 16, 12, 0.72); background: #fff; }
+.crop-nw { left: 0; top: 0; cursor: nwse-resize; }
+.crop-ne { left: 100%; top: 0; cursor: nesw-resize; }
+.crop-sw { left: 0; top: 100%; cursor: nesw-resize; }
+.crop-se { left: 100%; top: 100%; cursor: nwse-resize; }
+.crop-move:focus-visible, .crop-handle:focus-visible { outline: 2px solid #fff; outline-offset: 1px; box-shadow: 0 0 0 4px rgba(10, 16, 12, 0.72); }
+.crop-instructions { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.photo-crop-dialog { width: min(calc(100% - 24px), 800px); max-height: calc(100dvh - 24px); overflow: auto; padding: 14px; border-radius: 12px; border: 1px solid var(--rule-strong); color: var(--ink); background: var(--surface); }
+.photo-crop-dialog::backdrop { background: var(--scrim); }
+.photo-crop-dialog > * + * { margin-top: 12px; }
+.photo-crop-dialog .crop-stage { max-width: calc(100% - 28px); }
+@media (pointer: coarse) { .crop-handle { width: 44px; height: 44px; } }

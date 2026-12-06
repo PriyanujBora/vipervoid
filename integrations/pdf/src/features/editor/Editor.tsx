@@ -1,0 +1,134 @@
+import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
+import { useEffect, useLayoutEffect } from 'react'
+import { TooltipProvider } from '@/components/ui/tooltip'
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { useAutosave, useShortcuts } from '@/hooks/use-editor-effects'
+import { useIsDesktop } from '@/hooks/use-media-query'
+import { useDoc } from '@/store/document'
+import { useSession } from '@/store/session'
+import { useUi } from '@/store/ui'
+import { ChoiceDialog } from './ChoiceDialog'
+import { SignatureDialog } from './SignatureDialog'
+import { AnnotateBar } from './AnnotateBar'
+import { ExtractDialog } from './ExtractDialog'
+import { CompressDialog } from './CompressDialog'
+import { MobileToolbar } from './MobileToolbar'
+import { PropertiesPanel } from './PropertiesPanel'
+import { Thumbnails } from './Thumbnails'
+import { MobileTopBar, Toolbar } from './Toolbar'
+import { Viewer } from './Viewer'
+import { queueHostFiles, receiveHostFiles } from '@/lib/host-bridge'
+import { closeDocument } from '@/lib/open-document'
+import { downloadPdf, finishCurrentEdit } from './actions'
+import { choose } from './choice'
+
+function PageCount() {
+  const n = useDoc((s) => s.pages.length)
+  return (
+    <span className="text-xs text-muted-foreground tabular-nums">
+      {n} {n === 1 ? 'page' : 'pages'}
+    </span>
+  )
+}
+
+export default function Editor() {
+  useAutosave()
+  useShortcuts()
+  const pdf = useSession((s) => s.pdf)
+  useEffect(() => {
+    let active = true
+    let request = 0
+    const receive = receiveHostFiles((files) => {
+      const current = ++request
+      void (async () => {
+        const file = files[0]
+        if (!file) return
+        finishCurrentEdit()
+        const option = await choose({
+          title: 'Open another PDF?',
+          description: <>Opening <strong>{file.name}</strong> replaces the current workspace and its recovery copy.</>,
+          options: [
+            { value: 'save', label: 'Export current PDF and open' },
+            { value: 'replace', label: 'Open without exporting', variant: 'outline' },
+            { value: 'cancel', label: 'Keep current PDF', variant: 'outline' },
+          ],
+        })
+        if (!active || current !== request || !option || option === 'cancel') return
+        if (option === 'save' && !(await downloadPdf())) return
+        if (!active || current !== request) return
+        queueHostFiles([file])
+        await closeDocument()
+      })()
+    })
+    return () => { active = false; receive() }
+  }, [pdf])
+  return <EditorWindow key={pdf?.loadingTask.docId} />
+}
+
+function EditorWindow() {
+  const desktop = useIsDesktop()
+  const thumbsOpen = useUi((s) => s.thumbsOpen)
+  const propsOpen = useUi((s) => s.propsOpen)
+
+  useLayoutEffect(() => {
+    if (desktop) useUi.getState().set({ thumbsOpen: false, propsOpen: false })
+  }, [desktop])
+
+  return (
+    <TooltipProvider delayDuration={400}>
+      <div className="flex h-full flex-col bg-workspace">
+        {desktop ? <Toolbar /> : <MobileTopBar />}
+        <div className="flex min-h-0 flex-1">
+          {desktop && (
+            <aside className="flex w-[184px] shrink-0 flex-col border-r bg-background" aria-label="Pages">
+              <div className="flex h-10 items-center justify-between border-b px-3">
+                <span className="text-xs font-medium">Pages</span>
+                <PageCount />
+              </div>
+              <Thumbnails className="min-h-0 flex-1" />
+            </aside>
+          )}
+          <main className="relative min-w-0 flex-1">
+            <Viewer />
+            <AnnotateBar className={desktop ? 'top-3' : 'bottom-3'} />
+          </main>
+          {desktop && (
+            <aside className="w-72 shrink-0 overflow-y-auto border-l bg-background" aria-label="Properties">
+              <PropertiesPanel />
+            </aside>
+          )}
+        </div>
+        {!desktop && <MobileToolbar />}
+        <ChoiceDialog />
+        <SignatureDialog />
+        <ExtractDialog />
+        <CompressDialog />
+        {!desktop && (
+          <>
+            <Sheet open={thumbsOpen} onOpenChange={(o) => useUi.getState().set({ thumbsOpen: o })}>
+              <SheetContent side="left" className="flex w-[min(85vw,280px)] flex-col gap-0 p-0">
+                <SheetHeader className="border-b">
+                  <SheetTitle>Pages</SheetTitle>
+                  <SheetDescription>Tap to jump. Long-press and drag to reorder.</SheetDescription>
+                </SheetHeader>
+                <Thumbnails className="min-h-0 flex-1" />
+              </SheetContent>
+            </Sheet>
+
+            <Drawer handleOnly open={propsOpen} onOpenChange={(o) => useUi.getState().set({ propsOpen: o })}>
+              <DrawerContent className="max-h-[85dvh]">
+                <DrawerHeader className="sr-only">
+                  <DrawerTitle>Properties</DrawerTitle>
+                  <DrawerDescription>Change the selected element</DrawerDescription>
+                </DrawerHeader>
+                <div className="overflow-y-auto pb-[env(safe-area-inset-bottom)]">
+                  <PropertiesPanel />
+                </div>
+              </DrawerContent>
+            </Drawer>
+          </>
+        )}
+      </div>
+    </TooltipProvider>
+  )
+}

@@ -1,0 +1,153 @@
+/* Framing adapted from the Stageshow static-card example, Copyright (c) 2026 Benji Taylor (MIT). */
+.editor-preview {
+  --preview-gutter: 14px;
+  position: relative;
+  height: 306px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 16px;
+}
+
+.editor-preview__window {
+  position: absolute;
+  inset: var(--preview-gutter) -76px -88px var(--preview-gutter);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 6px 18px oklch(0 0 0 / 0.11);
+}
+
+.editor-preview__bar,
+.editor-preview__filename,
+.editor-preview__tools,
+.editor-preview__tools span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.editor-preview__bar {
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 15px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.editor-preview__bar svg,
+.editor-preview__pages svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.editor-preview__filename svg,
+.editor-preview__tools,
+.editor-preview__pages {
+  color: var(--muted-foreground);
+}
+.editor-preview__tools {
+  padding: 3px 6px;
+  border-radius: 7px;
+  background: var(--muted);
+}
+.editor-preview__tools span {
+  gap: 4px;
+  padding: 5px 6px;
+  border-radius: 5px;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.editor-preview__tools span svg {
+  color: var(--brand);
+}
+.editor-preview__workspace {
+  display: flex;
+  gap: 14px;
+  height: 100%;
+  background: var(--workspace);
+}
+.editor-preview__pages {
+  display: none;
+}
+.editor-preview__paper {
+  flex: none;
+  width: 412px;
+  aspect-ratio: 1 / 1.4142;
+  margin: 14px 0 0 14px;
+  padding: 26px 22px;
+  background: white;
+
+  box-shadow: var(--page-shadow);
+}
+.editor-preview__media {
+  display: block;
+  width: 350px;
+  height: auto;
+}
+
+@media (min-width: 640px) {
+  .editor-preview {
+    --preview-gutter: 22px;
+    height: 430px;
+  }
+  .editor-preview__bar {
+    gap: 24px;
+    min-height: 52px;
+    padding: 0 16px;
+    font-size: 12px;
+  }
+  .editor-preview__tools {
+    gap: 10px;
+    padding-inline: 8px;
+  }
+  .editor-preview__workspace {
+    gap: 22px;
+  }
+  .editor-preview__pages {
+    display: flex;
+    width: 71px;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding-top: 14px;
+    border-right: 1px solid var(--border);
+    background: var(--card);
+    font-size: 10px;
+  }
+  .editor-preview__thumbnail {
+    display: grid;
+    width: 34px;
+    aspect-ratio: 1 / 1.4142;
+    align-content: start;
+    gap: 3px;
+    padding: 10px 5px;
+    border-radius: 1px;
+    background: white;
+    outline: 2px solid var(--brand);
+    box-shadow: var(--page-shadow);
+  }
+  .editor-preview__thumbnail i {
+    height: 1px;
+    background: #c7c3b9;
+  }
+  .editor-preview__thumbnail i:nth-child(2) {
+    width: 75%;
+  }
+  .editor-preview__thumbnail i:nth-child(3) {
+    width: 50%;
+  }
+  .editor-preview__paper {
+    width: 538px;
+    margin: 22px 0 0;
+    padding: 33px 28px;
+  }
+  .editor-preview__media {
+    width: 448px;
+  }
+}

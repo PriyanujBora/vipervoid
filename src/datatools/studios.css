@@ -1,0 +1,41 @@
+.data-studio { display: grid; gap: 1rem; min-width: 0; }
+.studio-toolbar { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.studio-button { border: 1px solid var(--rule); background: var(--raised); color: inherit; border-radius: var(--radius-control); padding: .4rem .65rem; cursor: pointer; }
+.studio-button:disabled { cursor: default; opacity: .5; }
+.studio-button:hover:not(:disabled, .studio-primary, [aria-pressed="true"]) { background: var(--well); }
+.studio-button[aria-pressed="true"], .studio-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.studio-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.studio-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.studio-grid.studio-single { grid-template-columns: minmax(0, 1fr); }
+.studio-markdown-preview { width: 100%; min-height: 17rem; border: 1px solid var(--rule); border-radius: var(--radius-control); background: var(--document-preview); }
+.studio-grid h3 { margin: .15rem 0 .5rem; font-size: .98rem; }
+.studio-preview, .studio-source-panel { min-width: 0; }
+.studio-source { display: block; min-height: 17rem; width: 100%; padding: .7rem; background: var(--raised); color: inherit; border: 1px solid var(--rule); border-radius: var(--radius-control); font-family: ui-monospace, monospace; }
+.studio-output { margin: 0; padding: .6rem; max-height: 33rem; overflow: auto; font-size: .88rem; border: 1px solid var(--rule); border-radius: var(--radius-control); }
+.studio-settings { display: flex; flex-wrap: wrap; gap: .7rem; }
+.studio-setting { display: grid; gap: .2rem; font-size: .8rem; align-self: start; }
+.studio-setting[hidden] { display: none; }
+.studio-setting input:not([type="checkbox"]), .studio-setting select { width: min(100%, 12rem); padding: .3rem; background: var(--raised); color: inherit; border: 1px solid var(--rule); border-radius: .3rem; }
+.studio-setting:has(input[type="checkbox"]) { display: inline-flex; align-items: center; gap: .45rem; min-height: 36px; align-self: end; cursor: pointer; }
+.studio-setting input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+.studio-table-scroll { max-height: 26rem; overflow: auto; margin-top: .5rem; }
+.studio-table { border-collapse: collapse; width: 100%; font-size: .82rem; }
+.studio-table th, .studio-table td { padding: .26rem .4rem; text-align: left; border: 1px solid var(--rule); }
+.studio-table thead { position: sticky; top: 0; background: var(--well); color: var(--ink); }
+.studio-diff td { width: 48%; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, monospace; }
+.studio-diff .studio-added { background: color-mix(in srgb, var(--status) 20%, transparent); }
+.studio-diff .studio-removed { background: color-mix(in srgb, var(--danger) 22%, transparent); }
+.studio-cell { min-width: 6rem; width: 100%; font: inherit; resize: vertical; color: inherit; border: 1px solid transparent; background: transparent; }
+.studio-cell:focus { border-color: currentColor; }
+.studio-status, .studio-empty { font-size: .85rem; }
+.studio-warning { font-size: .85rem; font-weight: 600; }
+.studio-mock-fields { margin: 0; min-width: 0; padding: .65rem; border: 1px solid var(--rule); border-radius: .5rem; }
+.studio-mock-fields legend { padding: 0 .3rem; font-size: .9rem; font-weight: 650; }
+.studio-mock-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+.studio-mock-row:last-child { border-bottom: 0; }
+.studio-mock-row .studio-setting input { width: 8rem; }
+.studio-mock-row textarea { min-height: 2rem; max-width: 12rem; padding: .3rem; border: 1px solid var(--rule); border-radius: .3rem; background: var(--raised); color: inherit; }
+.studio-tree-node { padding-left: .8rem; overflow-wrap: anywhere; font-family: ui-monospace, monospace; font-size: .86rem; }
+.studio-tree-node summary { cursor: pointer; }
+.studio-leaf { padding-left: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 850px) { .studio-grid { grid-template-columns: minmax(0, 1fr); } }

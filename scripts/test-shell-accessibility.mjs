@@ -1,0 +1,193 @@
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+import { createServer } from 'vite';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const screenshots = process.env.SCREENSHOTS_DIR;
+if (screenshots) await mkdir(screenshots, { recursive: true });
+const server = await createServer({ root, logLevel: 'error', server: { host: '127.0.0.1', port: 0, hmr: false } });
+await server.listen();
+const url = `http://127.0.0.1:${server.httpServer.address().port}`;
+const executablePath = process.env.BROWSER_EXECUTABLE;
+let browser;
+
+try {
+  browser = await chromium.launch(executablePath ? { executablePath } : { channel: process.env.BROWSER_CHANNEL ?? 'chrome' });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'reduce' });
+  const failures = [];
+  page.on('pageerror', error => failures.push(error.message));
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator.clipboard, 'writeText', { value: async () => { throw new DOMException('Denied for test', 'NotAllowedError'); } });
+  });
+  const screenshot = async (name, locator) => {
+    if (!screenshots) return;
+    await page.evaluate(() => document.fonts.ready);
+    const path = join(screenshots, `${name}.png`);
+    if (locator) await locator.screenshot({ animations: 'disabled', path });
+    else await page.screenshot({ animations: 'disabled', path });
+  };
+  const button = name => page.getByRole('button', { name, exact: true });
+  const focused = locator => locator.evaluate(node => node === document.activeElement);
+  const viewport = async width => {
+    await page.setViewportSize({ width, height: width < 600 ? 844 : 960 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `page reflow at ${width}px`);
+  };
+  const testNames = async () => {
+    const snapshot = await page.locator('body').ariaSnapshot();
+    const unnamed = snapshot.split('\n').filter(line => /^\s*- (?:button|link|checkbox|textbox|combobox|dialog)(?=[:\s]|$)(?!\s+")[^\n]*$/.test(line));
+    assert.deepEqual(unnamed, [], 'visible controls should have accessible names');
+  };
+  const contrast = async (selector, minimum, border = false) => {
+    const value = await page.locator(selector).first().evaluate((node, border) => {
+      const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      const colors = text => {
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = text;
+        context.fillRect(0, 0, 1, 1);
+        return [...context.getImageData(0, 0, 1, 1).data];
+      };
+      const lum = ([r, g, b]) => [r, g, b].map(n => n / 255).map(n => n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4).reduce((sum, number, index) => sum + number * [.2126, .7152, .0722][index], 0);
+      const solid = element => {
+        const background = colors(getComputedStyle(element).backgroundColor);
+        if (background[3] === 255) return background;
+        const underneath = element.parentElement ? solid(element.parentElement) : [255, 255, 255];
+        const alpha = background[3] / 255;
+        return underneath.slice(0, 3).map((channel, index) => alpha * background[index] + (1 - alpha) * channel);
+      };
+      const foreground = colors(border ? getComputedStyle(node).borderTopColor : getComputedStyle(node).color);
+      const levels = [lum(foreground), lum(solid(border ? node.parentElement : node))].sort((a, b) => a - b);
+      return (levels[1] + .05) / (levels[0] + .05);
+    }, border);
+    assert.ok(value >= minimum, `${selector} contrast ${value.toFixed(2)}, expected ${minimum}`);
+    return value.toFixed(2);
+  };
+
+  await page.goto(url);
+  await page.getByRole('heading', { name: 'Drop your files here' }).waitFor();
+  await page.keyboard.press('Tab');
+  assert.ok(await focused(page.getByRole('link', { name: 'Skip to workspace' })));
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
+  await testNames();
+  await screenshot('workspace-light-desktop');
+  await viewport(390);
+  await screenshot('workspace-light-mobile');
+  await viewport(1440);
+
+  await page.goto(`${url}/?tool=json-formatter`);
+  const source = page.getByLabel('JSON input', { exact: true });
+  const original = '[{"item":"Notebook","quantity":2},{"item":"Pencil","quantity":5}]';
+  await source.fill(original);
+  await button('Table').click();
+  const table = page.locator('.studio-preview table');
+  await table.waitFor();
+  await source.evaluate(node => { window.sourceProbe = node; });
+  await testNames();
+  const values = [await contrast('.tool-title-row p', 4.5), await contrast('.studio-source', 4.5), await contrast('.studio-source', 3, true), await contrast('.studio-button[aria-pressed=true]', 4.5)];
+  await screenshot('json-editor-light-desktop');
+
+  await viewport(390);
+  await button('Open menu').click();
+  assert.ok(await page.locator('main').evaluate(main => main.inert));
+  assert.ok(await focused(page.getByRole('link', { name: 'Workspace', exact: true })));
+  await page.keyboard.press('Escape');
+  assert.ok(await focused(button('Open menu')));
+  await button('Favorite tool').click();
+  assert.equal(await button('Favorite tool').getAttribute('aria-pressed'), 'true');
+  await button('Open menu').click();
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
+  const preferences = page.getByRole('dialog', { name: 'Settings' });
+  await preferences.waitFor();
+  assert.equal(new URL(page.url()).pathname, '/tools/json-formatter/');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'settings-dialog-title');
+  await page.keyboard.press('Tab');
+  assert.ok(await focused(button('Close settings')));
+  await page.keyboard.press('Shift+Tab');
+  assert.ok(await focused(preferences.getByRole('button', { name: 'Clear all local data' })));
+  await page.keyboard.press('Tab');
+  assert.ok(await focused(button('Close settings')));
+  await preferences.getByRole('combobox', { name: 'Theme', exact: true }).selectOption('dark');
+  await screenshot('settings-dark-mobile', preferences);
+  await page.keyboard.press('Escape');
+  await preferences.waitFor({ state: 'hidden' });
+  await page.waitForFunction(() => document.activeElement.matches('[data-action="menu"]'));
+  assert.ok(await focused(button('Open menu')));
+  assert.ok(await source.evaluate(node => node === window.sourceProbe));
+  assert.equal(await source.inputValue(), original);
+  assert.equal(await button('Table').getAttribute('aria-pressed'), 'true');
+  await button('Open menu').click();
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
+  await page.locator('#language').selectOption('fr');
+  await page.waitForFunction(() => document.documentElement.lang === 'fr');
+  await button('Close settings').click();
+  await page.getByRole('heading', { name: 'Formateur JSON', exact: true }).waitFor();
+  assert.ok(await source.evaluate(node => node === window.sourceProbe));
+  await page.locator('[data-action="menu"]').click();
+  await page.locator('[data-nav="settings"]').click();
+  await page.locator('#language').selectOption('en');
+  await page.waitForFunction(() => document.documentElement.lang === 'en');
+  await button('Close settings').click();
+  await page.getByRole('heading', { name: 'JSON Formatter', exact: true }).waitFor();
+  assert.ok(await source.evaluate(node => node === window.sourceProbe));
+  assert.equal(await source.inputValue(), original);
+  await table.waitFor();
+  const dark = [await contrast('.tool-title-row p', 4.5), await contrast('.studio-source', 4.5), await contrast('.studio-source', 3, true), await contrast('.studio-button[aria-pressed=true]', 4.5)];
+  for (const width of [320, 390, 768]) await viewport(width);
+  await viewport(390);
+  await screenshot('json-editor-dark-mobile');
+  await testNames();
+
+  const share = button('Copy tool link');
+  await share.focus();
+  await page.keyboard.press('Enter');
+  const copy = page.getByRole('dialog', { name: 'Select and copy' });
+  await copy.waitFor();
+  const field = copy.getByRole('textbox', { name: 'Select and copy' });
+  assert.ok(await focused(field));
+  assert.equal(await field.inputValue(), `${url}/tools/json-formatter/`);
+  await page.keyboard.press('Shift+Tab');
+  assert.ok(await focused(copy.getByRole('button', { name: 'Close' })));
+  await page.keyboard.press('Tab');
+  assert.ok(await focused(field));
+  await screenshot('copy-fallback-dark-mobile');
+  await page.keyboard.press('Control+k');
+  assert.equal(new URL(page.url()).pathname, '/tools/json-formatter/');
+  await page.keyboard.press('Escape');
+  await copy.waitFor({ state: 'hidden' });
+  await page.waitForFunction(() => document.activeElement.matches('[data-action="share"]'));
+  assert.ok(await focused(share));
+  assert.ok(await source.evaluate(node => node === window.sourceProbe));
+
+  await page.goto(`${url}/?tool=csv-studio`);
+  const csv = page.getByLabel('CSV input', { exact: true });
+  await csv.fill('product,quantity,department,priority,location\nNotebook,2,Office,High,First floor\nPencil,5,Office,Low,First floor');
+  await page.getByRole('textbox', { name: 'Row 1, product' }).fill('Sketchbook');
+  await page.keyboard.press('Tab');
+  await testNames();
+  await viewport(320);
+  assert.ok(await page.locator('.studio-table-scroll').evaluate(element => element.scrollWidth > element.clientWidth), 'wide table scrolls within the editor');
+  await viewport(390);
+  await screenshot('csv-editor-dark-mobile');
+  await viewport(1440);
+  await screenshot('csv-editor-dark-desktop');
+  await page.goto(`${url}/?tool=json-sort-keys`);
+  await button('Run tool').focus();
+  await page.keyboard.press('Enter');
+  assert.ok(await focused(page.getByRole('alert')));
+  await contrast('#tool-error', 4.5);
+  await page.locator('#text-input').fill('{"z":3,"a":1}');
+  await button('Run tool').focus();
+  await page.keyboard.press('Enter');
+  const result = page.getByRole('region', { name: 'Result' });
+  await result.waitFor();
+  assert.ok(await focused(result));
+  assert.equal(await result.evaluate(node => new Promise(resolve => requestAnimationFrame(() => resolve(getComputedStyle(node).outlineWidth)))), '2px');
+  assert.deepEqual(failures, []);
+  console.log(`Accessibility checks passed. Light ratios ${values.join(', ')}. Dark ratios ${dark.join(', ')}.`);
+} finally {
+  await browser?.close();
+  await server.close();
+}

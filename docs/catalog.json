@@ -1,0 +1,4485 @@
+[
+  {
+    "id": "photo-editor",
+    "title": "Photo Editor",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/photo-editor/"
+  },
+  {
+    "id": "screenshot-studio",
+    "title": "Screenshot Studio",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/screenshot-studio/"
+  },
+  {
+    "id": "image-compress",
+    "title": "Image Compressor",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-compress/"
+  },
+  {
+    "id": "image-convert",
+    "title": "Image Converter",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-convert/"
+  },
+  {
+    "id": "image-resize",
+    "title": "Image Resizer",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-resize/"
+  },
+  {
+    "id": "image-crop",
+    "title": "Image Cropper",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-crop/"
+  },
+  {
+    "id": "image-rotate",
+    "title": "Image Rotator",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-rotate/"
+  },
+  {
+    "id": "image-metadata",
+    "title": "Image Metadata",
+    "categories": [
+      "images",
+      "security"
+    ],
+    "url": "/tools/image-metadata/"
+  },
+  {
+    "id": "remove-metadata",
+    "title": "Remove Metadata",
+    "categories": [
+      "images",
+      "security"
+    ],
+    "url": "/tools/remove-metadata/"
+  },
+  {
+    "id": "image-optimizer",
+    "title": "Image Optimizer",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-optimizer/"
+  },
+  {
+    "id": "batch-resize",
+    "title": "Batch Resize",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/batch-resize/"
+  },
+  {
+    "id": "batch-convert",
+    "title": "Batch Converter",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/batch-convert/"
+  },
+  {
+    "id": "batch-compress",
+    "title": "Batch Compressor",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/batch-compress/"
+  },
+  {
+    "id": "image-redact",
+    "title": "Blur & Redact",
+    "categories": [
+      "images",
+      "security"
+    ],
+    "url": "/tools/image-redact/"
+  },
+  {
+    "id": "image-pixelate",
+    "title": "Pixelate",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-pixelate/"
+  },
+  {
+    "id": "image-split",
+    "title": "Image Splitter",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-split/"
+  },
+  {
+    "id": "image-combine",
+    "title": "Image Combiner",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-combine/"
+  },
+  {
+    "id": "contact-sheet",
+    "title": "Contact Sheet",
+    "categories": [
+      "images",
+      "files"
+    ],
+    "url": "/tools/contact-sheet/"
+  },
+  {
+    "id": "color-extractor",
+    "title": "Color Extractor",
+    "categories": [
+      "images",
+      "design"
+    ],
+    "url": "/tools/color-extractor/"
+  },
+  {
+    "id": "image-dimensions",
+    "title": "Image Dimensions",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-dimensions/"
+  },
+  {
+    "id": "image-compare",
+    "title": "Image Compare",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-compare/"
+  },
+  {
+    "id": "image-watermark",
+    "title": "Image Watermark",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-watermark/"
+  },
+  {
+    "id": "image-filters",
+    "title": "Image Filters",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-filters/"
+  },
+  {
+    "id": "image-effects",
+    "title": "Image Effects",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-effects/"
+  },
+  {
+    "id": "grayscale-image",
+    "title": "Grayscale Image",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/grayscale-image/"
+  },
+  {
+    "id": "sepia-filter",
+    "title": "Sepia Filter",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/sepia-filter/"
+  },
+  {
+    "id": "invert-image",
+    "title": "Invert Colors",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/invert-image/"
+  },
+  {
+    "id": "duotone-generator",
+    "title": "Duotone Effect",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/duotone-generator/"
+  },
+  {
+    "id": "posterize-image",
+    "title": "Posterize Image",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/posterize-image/"
+  },
+  {
+    "id": "threshold-image",
+    "title": "Black & White Threshold",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/threshold-image/"
+  },
+  {
+    "id": "emboss-image",
+    "title": "Emboss Effect",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/emboss-image/"
+  },
+  {
+    "id": "edge-detection",
+    "title": "Edge Detection",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/edge-detection/"
+  },
+  {
+    "id": "photo-to-sketch",
+    "title": "Photo to Pencil Sketch",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/photo-to-sketch/"
+  },
+  {
+    "id": "halftone-generator",
+    "title": "Halftone Generator",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/halftone-generator/"
+  },
+  {
+    "id": "pixel-art-maker",
+    "title": "Pixelate Image",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/pixel-art-maker/"
+  },
+  {
+    "id": "colorize-image",
+    "title": "Colorize Image",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/colorize-image/"
+  },
+  {
+    "id": "vignette-effect",
+    "title": "Vignette",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/vignette-effect/"
+  },
+  {
+    "id": "film-grain",
+    "title": "Film Grain",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/film-grain/"
+  },
+  {
+    "id": "blur-image",
+    "title": "Blur Image",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/blur-image/"
+  },
+  {
+    "id": "sharpen-image",
+    "title": "Sharpen Image",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/sharpen-image/"
+  },
+  {
+    "id": "gamma-correction",
+    "title": "Gamma Correction",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/gamma-correction/"
+  },
+  {
+    "id": "hue-shift",
+    "title": "Hue Shift",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/hue-shift/"
+  },
+  {
+    "id": "solarize-image",
+    "title": "Solarize",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/solarize-image/"
+  },
+  {
+    "id": "image-color-blindness",
+    "title": "Color Blindness Check (Image)",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-color-blindness/"
+  },
+  {
+    "id": "image-viewer",
+    "title": "Image Viewer",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-viewer/"
+  },
+  {
+    "id": "image-transform",
+    "title": "Rotate, Flip & Crop (Batch)",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-transform/"
+  },
+  {
+    "id": "image-flip",
+    "title": "Image Flipper",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-flip/"
+  },
+  {
+    "id": "batch-rotate",
+    "title": "Batch Rotate",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/batch-rotate/"
+  },
+  {
+    "id": "batch-crop",
+    "title": "Batch Crop to Ratio",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/batch-crop/"
+  },
+  {
+    "id": "image-border",
+    "title": "Add Border & Frame",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-border/"
+  },
+  {
+    "id": "rounded-corners",
+    "title": "Rounded Corners",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/rounded-corners/"
+  },
+  {
+    "id": "circle-crop",
+    "title": "Circle Crop",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/circle-crop/"
+  },
+  {
+    "id": "screenshot-stitch-vertical",
+    "title": "Stitch Screenshots (Vertical)",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/screenshot-stitch-vertical/"
+  },
+  {
+    "id": "screenshot-stitch-horizontal",
+    "title": "Stitch Images (Side by Side)",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/screenshot-stitch-horizontal/"
+  },
+  {
+    "id": "browser-mockup",
+    "title": "Browser Mockup",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/browser-mockup/"
+  },
+  {
+    "id": "macos-window-frame",
+    "title": "macOS Window Frame",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/macos-window-frame/"
+  },
+  {
+    "id": "windows-window-frame",
+    "title": "Windows Window Frame",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/windows-window-frame/"
+  },
+  {
+    "id": "phone-mockup",
+    "title": "Phone Mockup",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/phone-mockup/"
+  },
+  {
+    "id": "laptop-mockup",
+    "title": "Laptop Mockup",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/laptop-mockup/"
+  },
+  {
+    "id": "jpg-to-png",
+    "title": "JPG to PNG",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/jpg-to-png/"
+  },
+  {
+    "id": "png-to-jpg",
+    "title": "PNG to JPG",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/png-to-jpg/"
+  },
+  {
+    "id": "jpg-to-webp",
+    "title": "JPG to WebP",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/jpg-to-webp/"
+  },
+  {
+    "id": "png-to-webp",
+    "title": "PNG to WebP",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/png-to-webp/"
+  },
+  {
+    "id": "webp-to-jpg",
+    "title": "WebP to JPG",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/webp-to-jpg/"
+  },
+  {
+    "id": "webp-to-png",
+    "title": "WebP to PNG",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/webp-to-png/"
+  },
+  {
+    "id": "avif-to-jpg",
+    "title": "AVIF to JPG",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/avif-to-jpg/"
+  },
+  {
+    "id": "avif-to-png",
+    "title": "AVIF to PNG",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/avif-to-png/"
+  },
+  {
+    "id": "bmp-to-png",
+    "title": "BMP to PNG",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/bmp-to-png/"
+  },
+  {
+    "id": "gif-to-png",
+    "title": "GIF to PNG",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/gif-to-png/"
+  },
+  {
+    "id": "gif-maker",
+    "title": "GIF Maker",
+    "categories": [
+      "images",
+      "media"
+    ],
+    "url": "/tools/gif-maker/"
+  },
+  {
+    "id": "favicon-generator",
+    "title": "Favicon Generator",
+    "categories": [
+      "images",
+      "developer",
+      "design"
+    ],
+    "url": "/tools/favicon-generator/"
+  },
+  {
+    "id": "text-favicon",
+    "title": "Letter / Emoji Favicon",
+    "categories": [
+      "images",
+      "design"
+    ],
+    "url": "/tools/text-favicon/"
+  },
+  {
+    "id": "image-to-ico",
+    "title": "Image to ICO",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/image-to-ico/"
+  },
+  {
+    "id": "app-icon-generator",
+    "title": "App Icon Generator",
+    "categories": [
+      "images",
+      "developer"
+    ],
+    "url": "/tools/app-icon-generator/"
+  },
+  {
+    "id": "remove-background",
+    "title": "Remove Solid Background",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/remove-background/"
+  },
+  {
+    "id": "remove-white-background",
+    "title": "Remove White Background",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/remove-white-background/"
+  },
+  {
+    "id": "signature-extractor",
+    "title": "Signature Extractor",
+    "categories": [
+      "images",
+      "business"
+    ],
+    "url": "/tools/signature-extractor/"
+  },
+  {
+    "id": "green-screen-remover",
+    "title": "Green Screen Remover",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/green-screen-remover/"
+  },
+  {
+    "id": "meme-generator",
+    "title": "Meme Generator",
+    "categories": [
+      "images",
+      "social"
+    ],
+    "url": "/tools/meme-generator/"
+  },
+  {
+    "id": "add-caption",
+    "title": "Add Caption to Image",
+    "categories": [
+      "images",
+      "social"
+    ],
+    "url": "/tools/add-caption/"
+  },
+  {
+    "id": "add-text-to-image",
+    "title": "Add Text to Image",
+    "categories": [
+      "images"
+    ],
+    "url": "/tools/add-text-to-image/"
+  },
+  {
+    "id": "image-to-ascii",
+    "title": "Image to ASCII Art",
+    "categories": [
+      "images",
+      "text"
+    ],
+    "url": "/tools/image-to-ascii/"
+  },
+  {
+    "id": "sprite-sheet-generator",
+    "title": "Sprite Sheet Generator",
+    "categories": [
+      "images",
+      "developer",
+      "design"
+    ],
+    "url": "/tools/sprite-sheet-generator/"
+  },
+  {
+    "id": "placeholder-image",
+    "title": "Placeholder Image Generator",
+    "categories": [
+      "images",
+      "developer",
+      "design"
+    ],
+    "url": "/tools/placeholder-image/"
+  },
+  {
+    "id": "image-to-base64",
+    "title": "Image to Base64",
+    "categories": [
+      "images",
+      "developer"
+    ],
+    "url": "/tools/image-to-base64/"
+  },
+  {
+    "id": "batch-images",
+    "title": "Batch Image Processor",
+    "categories": [
+      "images",
+      "files"
+    ],
+    "url": "/tools/batch-images/"
+  },
+  {
+    "id": "images-to-pdf",
+    "title": "Images to PDF",
+    "categories": [
+      "images",
+      "pdf"
+    ],
+    "url": "/tools/images-to-pdf/"
+  },
+  {
+    "id": "pdf-to-images",
+    "title": "PDF to Images",
+    "categories": [
+      "images",
+      "pdf"
+    ],
+    "url": "/tools/pdf-to-images/"
+  },
+  {
+    "id": "pdf-images",
+    "title": "Extract PDF Images",
+    "categories": [
+      "images",
+      "pdf"
+    ],
+    "url": "/tools/pdf-images/"
+  },
+  {
+    "id": "svg-to-png",
+    "title": "SVG to PNG",
+    "categories": [
+      "images",
+      "design"
+    ],
+    "url": "/tools/svg-to-png/"
+  },
+  {
+    "id": "color-blindness-simulator",
+    "title": "Color Blindness Simulator",
+    "categories": [
+      "images",
+      "design"
+    ],
+    "url": "/tools/color-blindness-simulator/"
+  },
+  {
+    "id": "background-generator",
+    "title": "Background Generator",
+    "categories": [
+      "images",
+      "design"
+    ],
+    "url": "/tools/background-generator/"
+  },
+  {
+    "id": "mesh-gradient-generator",
+    "title": "Mesh Gradient Generator",
+    "categories": [
+      "images",
+      "design"
+    ],
+    "url": "/tools/mesh-gradient-generator/"
+  },
+  {
+    "id": "pattern-generator",
+    "title": "Pattern Generator",
+    "categories": [
+      "images",
+      "design"
+    ],
+    "url": "/tools/pattern-generator/"
+  },
+  {
+    "id": "noise-texture-generator",
+    "title": "Noise Texture Generator",
+    "categories": [
+      "images",
+      "design"
+    ],
+    "url": "/tools/noise-texture-generator/"
+  },
+  {
+    "id": "css-pattern-generator",
+    "title": "CSS Pattern Generator",
+    "categories": [
+      "images",
+      "design"
+    ],
+    "url": "/tools/css-pattern-generator/"
+  },
+  {
+    "id": "gif-frames",
+    "title": "GIF Frame Extractor",
+    "categories": [
+      "images",
+      "media"
+    ],
+    "url": "/tools/gif-frames/"
+  },
+  {
+    "id": "webcam-photo",
+    "title": "Webcam Photo",
+    "categories": [
+      "images",
+      "media"
+    ],
+    "url": "/tools/webcam-photo/"
+  },
+  {
+    "id": "pdf-studio",
+    "title": "PDF Studio",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-studio/"
+  },
+  {
+    "id": "pdf-compress",
+    "title": "Compress PDF",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-compress/"
+  },
+  {
+    "id": "pdf-merge",
+    "title": "Merge PDF",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-merge/"
+  },
+  {
+    "id": "pdf-editor",
+    "title": "PDF Editor",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-editor/"
+  },
+  {
+    "id": "pdf-viewer",
+    "title": "PDF Viewer",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-viewer/"
+  },
+  {
+    "id": "pdf-split",
+    "title": "Split PDF",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-split/"
+  },
+  {
+    "id": "pdf-extract",
+    "title": "Extract Pages",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-extract/"
+  },
+  {
+    "id": "pdf-delete-pages",
+    "title": "Delete Pages",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-delete-pages/"
+  },
+  {
+    "id": "pdf-reorder",
+    "title": "Reorder Pages",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-reorder/"
+  },
+  {
+    "id": "pdf-rotate",
+    "title": "Rotate Pages",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-rotate/"
+  },
+  {
+    "id": "pdf-duplicate",
+    "title": "Duplicate Pages",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-duplicate/"
+  },
+  {
+    "id": "pdf-reverse",
+    "title": "Reverse Pages",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-reverse/"
+  },
+  {
+    "id": "pdf-organizer",
+    "title": "Page Organizer",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-organizer/"
+  },
+  {
+    "id": "pdf-annotate",
+    "title": "PDF Annotator",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-annotate/"
+  },
+  {
+    "id": "pdf-sign",
+    "title": "Sign PDF",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-sign/"
+  },
+  {
+    "id": "pdf-to-text",
+    "title": "PDF to Text",
+    "categories": [
+      "pdf",
+      "text"
+    ],
+    "url": "/tools/pdf-to-text/"
+  },
+  {
+    "id": "pdf-inspector",
+    "title": "PDF Metadata",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-inspector/"
+  },
+  {
+    "id": "pdf-remove-metadata",
+    "title": "Remove PDF Metadata",
+    "categories": [
+      "pdf",
+      "security"
+    ],
+    "url": "/tools/pdf-remove-metadata/"
+  },
+  {
+    "id": "pdf-size-analyzer",
+    "title": "PDF Size Analyzer",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-size-analyzer/"
+  },
+  {
+    "id": "pdf-watermark",
+    "title": "Add Watermark",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-watermark/"
+  },
+  {
+    "id": "pdf-page-numbers",
+    "title": "Add Page Numbers",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-page-numbers/"
+  },
+  {
+    "id": "pdf-screenshot",
+    "title": "PDF Screenshot",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-screenshot/"
+  },
+  {
+    "id": "pdf-delete-blank",
+    "title": "Remove Pages by Range",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-delete-blank/"
+  },
+  {
+    "id": "pdf-compare",
+    "title": "Compare PDFs",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-compare/"
+  },
+  {
+    "id": "pdf-redact",
+    "title": "Redact PDF (secure)",
+    "categories": [
+      "pdf",
+      "security"
+    ],
+    "url": "/tools/pdf-redact/"
+  },
+  {
+    "id": "pdf-header-footer",
+    "title": "PDF Header & Footer",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-header-footer/"
+  },
+  {
+    "id": "pdf-add-date",
+    "title": "Add Date to PDF",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-add-date/"
+  },
+  {
+    "id": "pdf-bates",
+    "title": "Bates Numbering",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-bates/"
+  },
+  {
+    "id": "pdf-flatten",
+    "title": "Flatten PDF Form",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-flatten/"
+  },
+  {
+    "id": "pdf-structure",
+    "title": "PDF Structure Inspector",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-structure/"
+  },
+  {
+    "id": "pdf-page-counter",
+    "title": "PDF Page Counter",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-page-counter/"
+  },
+  {
+    "id": "pdf-page-dimensions",
+    "title": "PDF Page Size & Orientation",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-page-dimensions/"
+  },
+  {
+    "id": "pdf-version",
+    "title": "PDF Version Checker",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-version/"
+  },
+  {
+    "id": "pdf-fonts",
+    "title": "PDF Font Inspector",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-fonts/"
+  },
+  {
+    "id": "pdf-attachments",
+    "title": "PDF Attachment Extractor",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-attachments/"
+  },
+  {
+    "id": "pdf-color-space",
+    "title": "PDF Color Space Inspector",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-color-space/"
+  },
+  {
+    "id": "text-to-pdf",
+    "title": "Text to PDF",
+    "categories": [
+      "pdf",
+      "text"
+    ],
+    "url": "/tools/text-to-pdf/"
+  },
+  {
+    "id": "markdown-to-pdf",
+    "title": "Markdown to PDF",
+    "categories": [
+      "pdf",
+      "text"
+    ],
+    "url": "/tools/markdown-to-pdf/"
+  },
+  {
+    "id": "docx-to-pdf",
+    "title": "Word to PDF",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/docx-to-pdf/"
+  },
+  {
+    "id": "pptx-to-pdf",
+    "title": "PowerPoint to PDF",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pptx-to-pdf/"
+  },
+  {
+    "id": "html-to-pdf",
+    "title": "HTML to PDF",
+    "categories": [
+      "pdf",
+      "developer"
+    ],
+    "url": "/tools/html-to-pdf/"
+  },
+  {
+    "id": "pdf-word-counter",
+    "title": "PDF Word Counter",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-word-counter/"
+  },
+  {
+    "id": "pdf-to-html",
+    "title": "PDF to HTML",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-to-html/"
+  },
+  {
+    "id": "pdf-presentation",
+    "title": "PDF Presentation Mode",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-presentation/"
+  },
+  {
+    "id": "pdf-to-webp",
+    "title": "PDF to WebP",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-to-webp/"
+  },
+  {
+    "id": "pdf-to-jpg",
+    "title": "PDF to JPG",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-to-jpg/"
+  },
+  {
+    "id": "pdf-to-png",
+    "title": "PDF to PNG",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-to-png/"
+  },
+  {
+    "id": "pdf-extract-odd-even",
+    "title": "Extract Odd or Even Pages",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-extract-odd-even/"
+  },
+  {
+    "id": "pdf-unlock",
+    "title": "Unlock PDF",
+    "categories": [
+      "pdf",
+      "security"
+    ],
+    "url": "/tools/pdf-unlock/"
+  },
+  {
+    "id": "pdf-protect",
+    "title": "Protect PDF",
+    "categories": [
+      "pdf",
+      "security"
+    ],
+    "url": "/tools/pdf-protect/"
+  },
+  {
+    "id": "pdf-change-password",
+    "title": "Change PDF Password",
+    "categories": [
+      "pdf",
+      "security"
+    ],
+    "url": "/tools/pdf-change-password/"
+  },
+  {
+    "id": "pdf-restrict",
+    "title": "Restrict PDF Permissions",
+    "categories": [
+      "pdf",
+      "security"
+    ],
+    "url": "/tools/pdf-restrict/"
+  },
+  {
+    "id": "pdf-n-up",
+    "title": "N-up PDF (Pages per Sheet)",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-n-up/"
+  },
+  {
+    "id": "pdf-booklet",
+    "title": "PDF Booklet Maker",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-booklet/"
+  },
+  {
+    "id": "pdf-crop",
+    "title": "Crop PDF",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-crop/"
+  },
+  {
+    "id": "pdf-resize",
+    "title": "Resize PDF Pages",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-resize/"
+  },
+  {
+    "id": "pdf-margins",
+    "title": "Add Margins to PDF",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-margins/"
+  },
+  {
+    "id": "pdf-interleave",
+    "title": "Merge Front & Back Scans",
+    "categories": [
+      "pdf"
+    ],
+    "url": "/tools/pdf-interleave/"
+  },
+  {
+    "id": "csv-studio",
+    "title": "CSV Studio",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-studio/"
+  },
+  {
+    "id": "json-studio",
+    "title": "JSON Studio",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-studio/"
+  },
+  {
+    "id": "csv-analyzer",
+    "title": "CSV Analyzer",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-analyzer/"
+  },
+  {
+    "id": "csv-cleaner",
+    "title": "CSV Cleaner",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-cleaner/"
+  },
+  {
+    "id": "csv-chart",
+    "title": "CSV Charts",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-chart/"
+  },
+  {
+    "id": "csv-duplicates",
+    "title": "Duplicate Row Finder",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-duplicates/"
+  },
+  {
+    "id": "csv-missing",
+    "title": "Missing Value Analyzer",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-missing/"
+  },
+  {
+    "id": "csv-split-column",
+    "title": "Column Splitter",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-split-column/"
+  },
+  {
+    "id": "csv-merge-columns",
+    "title": "Column Merger",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-merge-columns/"
+  },
+  {
+    "id": "csv-sort-filter",
+    "title": "Sort & Filter Data",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-sort-filter/"
+  },
+  {
+    "id": "csv-to-json",
+    "title": "CSV to JSON",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-to-json/"
+  },
+  {
+    "id": "json-to-csv",
+    "title": "JSON to CSV",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/json-to-csv/"
+  },
+  {
+    "id": "json-formatter",
+    "title": "JSON Formatter",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-formatter/"
+  },
+  {
+    "id": "json-validator",
+    "title": "JSON Validator",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-validator/"
+  },
+  {
+    "id": "json-viewer",
+    "title": "JSON Viewer",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-viewer/"
+  },
+  {
+    "id": "json-schema",
+    "title": "JSON Schema Generator",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-schema/"
+  },
+  {
+    "id": "json-diff",
+    "title": "JSON Diff",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-diff/"
+  },
+  {
+    "id": "tsv-to-csv",
+    "title": "TSV to CSV",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/tsv-to-csv/"
+  },
+  {
+    "id": "csv-to-tsv",
+    "title": "CSV to TSV",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-to-tsv/"
+  },
+  {
+    "id": "csv-delimiter-converter",
+    "title": "CSV Delimiter Converter",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-delimiter-converter/"
+  },
+  {
+    "id": "csv-validator",
+    "title": "CSV Validator",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-validator/"
+  },
+  {
+    "id": "csv-formatter",
+    "title": "CSV Formatter",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/csv-formatter/"
+  },
+  {
+    "id": "statistics-calculator",
+    "title": "Statistics Calculator",
+    "categories": [
+      "data",
+      "utilities"
+    ],
+    "url": "/tools/statistics-calculator/"
+  },
+  {
+    "id": "standard-deviation",
+    "title": "Standard Deviation Calculator",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/standard-deviation/"
+  },
+  {
+    "id": "percentile-calculator",
+    "title": "Percentile Calculator",
+    "categories": [
+      "data"
+    ],
+    "url": "/tools/percentile-calculator/"
+  },
+  {
+    "id": "yaml-json",
+    "title": "YAML ⇄ JSON",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/yaml-json/"
+  },
+  {
+    "id": "json-minifier",
+    "title": "JSON Minifier",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-minifier/"
+  },
+  {
+    "id": "json-sort-keys",
+    "title": "JSON Sort Keys",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-sort-keys/"
+  },
+  {
+    "id": "json-flatten",
+    "title": "JSON Flatten",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-flatten/"
+  },
+  {
+    "id": "json-unflatten",
+    "title": "JSON Unflatten",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-unflatten/"
+  },
+  {
+    "id": "json-escape",
+    "title": "JSON Escape",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-escape/"
+  },
+  {
+    "id": "json-unescape",
+    "title": "JSON Unescape",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-unescape/"
+  },
+  {
+    "id": "json-path",
+    "title": "JSONPath Tester",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-path/"
+  },
+  {
+    "id": "json-to-typescript",
+    "title": "JSON to TypeScript",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-to-typescript/"
+  },
+  {
+    "id": "csv-to-sql",
+    "title": "CSV to SQL INSERT",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/csv-to-sql/"
+  },
+  {
+    "id": "json-to-sql",
+    "title": "JSON to SQL INSERT",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/json-to-sql/"
+  },
+  {
+    "id": "mock-data-generator",
+    "title": "Mock Data Generator",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/mock-data-generator/"
+  },
+  {
+    "id": "mock-csv",
+    "title": "Mock CSV Generator",
+    "categories": [
+      "data",
+      "developer"
+    ],
+    "url": "/tools/mock-csv/"
+  },
+  {
+    "id": "regex-tester",
+    "title": "Regex Tester",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/regex-tester/"
+  },
+  {
+    "id": "diff-checker",
+    "title": "Diff Checker",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/diff-checker/"
+  },
+  {
+    "id": "jwt-decoder",
+    "title": "JWT Decoder",
+    "categories": [
+      "developer",
+      "security"
+    ],
+    "url": "/tools/jwt-decoder/"
+  },
+  {
+    "id": "regex-library",
+    "title": "Regex Patterns",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/regex-library/"
+  },
+  {
+    "id": "base64",
+    "title": "Base64 Encoder",
+    "categories": [
+      "developer",
+      "security"
+    ],
+    "url": "/tools/base64/"
+  },
+  {
+    "id": "base64-decode",
+    "title": "Base64 Decoder",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/base64-decode/"
+  },
+  {
+    "id": "url-encoder",
+    "title": "URL Encoder",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/url-encoder/"
+  },
+  {
+    "id": "url-decoder",
+    "title": "URL Decoder",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/url-decoder/"
+  },
+  {
+    "id": "html-entities",
+    "title": "HTML Encoder",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/html-entities/"
+  },
+  {
+    "id": "html-decode",
+    "title": "HTML Decoder",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/html-decode/"
+  },
+  {
+    "id": "hash-generator",
+    "title": "Hash Generator",
+    "categories": [
+      "developer",
+      "security"
+    ],
+    "url": "/tools/hash-generator/"
+  },
+  {
+    "id": "uuid-generator",
+    "title": "UUID Generator",
+    "categories": [
+      "developer",
+      "security"
+    ],
+    "url": "/tools/uuid-generator/"
+  },
+  {
+    "id": "nanoid-generator",
+    "title": "Nano ID Generator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/nanoid-generator/"
+  },
+  {
+    "id": "timestamp-converter",
+    "title": "Timestamp Converter",
+    "categories": [
+      "developer",
+      "utilities"
+    ],
+    "url": "/tools/timestamp-converter/"
+  },
+  {
+    "id": "sql-formatter",
+    "title": "SQL Formatter",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/sql-formatter/"
+  },
+  {
+    "id": "sql-minifier",
+    "title": "SQL Minifier",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/sql-minifier/"
+  },
+  {
+    "id": "yaml-formatter",
+    "title": "YAML Formatter",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/yaml-formatter/"
+  },
+  {
+    "id": "xml-formatter",
+    "title": "XML Formatter",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/xml-formatter/"
+  },
+  {
+    "id": "xml-validator",
+    "title": "XML Validator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/xml-validator/"
+  },
+  {
+    "id": "cron-helper",
+    "title": "Cron Expression Helper",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/cron-helper/"
+  },
+  {
+    "id": "http-status",
+    "title": "HTTP Status Codes",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/http-status/"
+  },
+  {
+    "id": "mime-lookup",
+    "title": "MIME Type Lookup",
+    "categories": [
+      "developer",
+      "files"
+    ],
+    "url": "/tools/mime-lookup/"
+  },
+  {
+    "id": "user-agent",
+    "title": "User-Agent Inspector",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/user-agent/"
+  },
+  {
+    "id": "browser-info",
+    "title": "Browser Info",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/browser-info/"
+  },
+  {
+    "id": "keyboard-tester",
+    "title": "Keyboard Inspector",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/keyboard-tester/"
+  },
+  {
+    "id": "hex-encoder",
+    "title": "Hex Encoder",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/hex-encoder/"
+  },
+  {
+    "id": "hex-decoder",
+    "title": "Hex Decoder",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/hex-decoder/"
+  },
+  {
+    "id": "binary-converter",
+    "title": "Text ⇄ Binary",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/binary-converter/"
+  },
+  {
+    "id": "ascii-converter",
+    "title": "Text ⇄ ASCII Codes",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/ascii-converter/"
+  },
+  {
+    "id": "octal-converter",
+    "title": "Text ⇄ Octal",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/octal-converter/"
+  },
+  {
+    "id": "unicode-converter",
+    "title": "Unicode Escape Converter",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/unicode-converter/"
+  },
+  {
+    "id": "code-point-converter",
+    "title": "Text ⇄ Unicode Code Points",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/code-point-converter/"
+  },
+  {
+    "id": "base32-encoder",
+    "title": "Base32 Encode / Decode",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/base32-encoder/"
+  },
+  {
+    "id": "rot13",
+    "title": "ROT13",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/rot13/"
+  },
+  {
+    "id": "morse-code",
+    "title": "Morse Code Translator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/morse-code/"
+  },
+  {
+    "id": "unicode-inspector",
+    "title": "Unicode Character Inspector",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/unicode-inspector/"
+  },
+  {
+    "id": "url-parser",
+    "title": "URL Parser",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/url-parser/"
+  },
+  {
+    "id": "url-cleaner",
+    "title": "URL Cleaner",
+    "categories": [
+      "developer",
+      "social",
+      "security"
+    ],
+    "url": "/tools/url-cleaner/"
+  },
+  {
+    "id": "utm-cleaner",
+    "title": "UTM Cleaner",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/utm-cleaner/"
+  },
+  {
+    "id": "query-string-builder",
+    "title": "Query String Builder",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/query-string-builder/"
+  },
+  {
+    "id": "query-string-parser",
+    "title": "Query String Parser",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/query-string-parser/"
+  },
+  {
+    "id": "utm-builder",
+    "title": "UTM Link Builder",
+    "categories": [
+      "developer",
+      "business",
+      "social"
+    ],
+    "url": "/tools/utm-builder/"
+  },
+  {
+    "id": "http-client",
+    "title": "HTTP Client",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/http-client/"
+  },
+  {
+    "id": "curl-converter",
+    "title": "cURL Converter",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/curl-converter/"
+  },
+  {
+    "id": "curl-generator",
+    "title": "cURL Generator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/curl-generator/"
+  },
+  {
+    "id": "fetch-generator",
+    "title": "fetch() Code Generator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/fetch-generator/"
+  },
+  {
+    "id": "axios-generator",
+    "title": "Axios Code Generator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/axios-generator/"
+  },
+  {
+    "id": "httpie-generator",
+    "title": "HTTPie Command Generator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/httpie-generator/"
+  },
+  {
+    "id": "http-headers-reference",
+    "title": "HTTP Headers Reference",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/http-headers-reference/"
+  },
+  {
+    "id": "git-commands",
+    "title": "Git Command Reference",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/git-commands/"
+  },
+  {
+    "id": "ascii-table",
+    "title": "ASCII Table",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/ascii-table/"
+  },
+  {
+    "id": "gitignore-generator",
+    "title": "Gitignore Generator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/gitignore-generator/"
+  },
+  {
+    "id": "conventional-commit",
+    "title": "Conventional Commit Builder",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/conventional-commit/"
+  },
+  {
+    "id": "git-branch-name",
+    "title": "Git Branch Name Generator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/git-branch-name/"
+  },
+  {
+    "id": "semver-calculator",
+    "title": "SemVer Calculator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/semver-calculator/"
+  },
+  {
+    "id": "semver-parser",
+    "title": "SemVer Parser",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/semver-parser/"
+  },
+  {
+    "id": "github-url-parser",
+    "title": "GitHub URL Parser",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/github-url-parser/"
+  },
+  {
+    "id": "sql-insert-generator",
+    "title": "SQL INSERT Generator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/sql-insert-generator/"
+  },
+  {
+    "id": "sql-in-clause",
+    "title": "SQL IN Clause Generator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/sql-in-clause/"
+  },
+  {
+    "id": "mock-json",
+    "title": "Mock JSON Generator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/mock-json/"
+  },
+  {
+    "id": "html-formatter",
+    "title": "HTML Formatter",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/html-formatter/"
+  },
+  {
+    "id": "html-minifier",
+    "title": "HTML Minifier",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/html-minifier/"
+  },
+  {
+    "id": "css-formatter",
+    "title": "CSS Formatter",
+    "categories": [
+      "developer",
+      "design"
+    ],
+    "url": "/tools/css-formatter/"
+  },
+  {
+    "id": "css-minifier",
+    "title": "CSS Minifier",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/css-minifier/"
+  },
+  {
+    "id": "html-playground",
+    "title": "HTML / CSS / JS Playground",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/html-playground/"
+  },
+  {
+    "id": "css-playground",
+    "title": "CSS Playground",
+    "categories": [
+      "developer",
+      "design"
+    ],
+    "url": "/tools/css-playground/"
+  },
+  {
+    "id": "javascript-playground",
+    "title": "JavaScript Playground",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/javascript-playground/"
+  },
+  {
+    "id": "regex-escape",
+    "title": "Regex Escape",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/regex-escape/"
+  },
+  {
+    "id": "regex-splitter",
+    "title": "Regex Splitter",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/regex-splitter/"
+  },
+  {
+    "id": "regex-match-extractor",
+    "title": "Regex Match Extractor",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/regex-match-extractor/"
+  },
+  {
+    "id": "jwt-generator",
+    "title": "JWT Generator / Signer",
+    "categories": [
+      "developer",
+      "security"
+    ],
+    "url": "/tools/jwt-generator/"
+  },
+  {
+    "id": "subnet-calculator",
+    "title": "Subnet / CIDR Calculator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/subnet-calculator/"
+  },
+  {
+    "id": "cidr-splitter",
+    "title": "Subnet Splitter",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/cidr-splitter/"
+  },
+  {
+    "id": "ip-range-to-cidr",
+    "title": "IP Range to CIDR",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/ip-range-to-cidr/"
+  },
+  {
+    "id": "ipv6-calculator",
+    "title": "IPv6 Calculator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/ipv6-calculator/"
+  },
+  {
+    "id": "ip-converter",
+    "title": "IP Address Converter",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/ip-converter/"
+  },
+  {
+    "id": "chmod-calculator",
+    "title": "chmod Calculator",
+    "categories": [
+      "developer"
+    ],
+    "url": "/tools/chmod-calculator/"
+  },
+  {
+    "id": "code-to-image",
+    "title": "Code to Image",
+    "categories": [
+      "developer",
+      "design",
+      "social"
+    ],
+    "url": "/tools/code-to-image/"
+  },
+  {
+    "id": "unix-timestamp",
+    "title": "Unix Timestamp",
+    "categories": [
+      "developer",
+      "utilities"
+    ],
+    "url": "/tools/unix-timestamp/"
+  },
+  {
+    "id": "camel-case",
+    "title": "camelCase",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/camel-case/"
+  },
+  {
+    "id": "pascal-case",
+    "title": "PascalCase",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/pascal-case/"
+  },
+  {
+    "id": "snake-case",
+    "title": "snake_case",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/snake-case/"
+  },
+  {
+    "id": "kebab-case",
+    "title": "kebab-case",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/kebab-case/"
+  },
+  {
+    "id": "slug-generator",
+    "title": "Slug Generator",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/slug-generator/"
+  },
+  {
+    "id": "whitespace-visualizer",
+    "title": "Whitespace Visualizer",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/whitespace-visualizer/"
+  },
+  {
+    "id": "constant-case",
+    "title": "CONSTANT_CASE",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/constant-case/"
+  },
+  {
+    "id": "dot-case",
+    "title": "dot.case",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/dot-case/"
+  },
+  {
+    "id": "path-case",
+    "title": "path/case",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/path-case/"
+  },
+  {
+    "id": "lowercase",
+    "title": "lowercase",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/lowercase/"
+  },
+  {
+    "id": "uppercase",
+    "title": "UPPERCASE",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/uppercase/"
+  },
+  {
+    "id": "title-case",
+    "title": "Title Case",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/title-case/"
+  },
+  {
+    "id": "sentence-case",
+    "title": "Sentence case",
+    "categories": [
+      "developer",
+      "text"
+    ],
+    "url": "/tools/sentence-case/"
+  },
+  {
+    "id": "color-tools",
+    "title": "Color Picker",
+    "categories": [
+      "developer",
+      "design"
+    ],
+    "url": "/tools/color-tools/"
+  },
+  {
+    "id": "contrast-checker",
+    "title": "Contrast Checker",
+    "categories": [
+      "developer",
+      "design"
+    ],
+    "url": "/tools/contrast-checker/"
+  },
+  {
+    "id": "clamp-generator",
+    "title": "CSS clamp() Generator",
+    "categories": [
+      "developer",
+      "design"
+    ],
+    "url": "/tools/clamp-generator/"
+  },
+  {
+    "id": "hex-viewer",
+    "title": "Hex Viewer",
+    "categories": [
+      "developer",
+      "files"
+    ],
+    "url": "/tools/hex-viewer/"
+  },
+  {
+    "id": "px-to-rem",
+    "title": "px ⇄ rem / em Converter",
+    "categories": [
+      "developer",
+      "design",
+      "utilities"
+    ],
+    "url": "/tools/px-to-rem/"
+  },
+  {
+    "id": "viewport-calculator",
+    "title": "Viewport Unit Calculator",
+    "categories": [
+      "developer",
+      "design",
+      "utilities"
+    ],
+    "url": "/tools/viewport-calculator/"
+  },
+  {
+    "id": "grid-calculator",
+    "title": "8px Grid Calculator",
+    "categories": [
+      "developer",
+      "design",
+      "utilities"
+    ],
+    "url": "/tools/grid-calculator/"
+  },
+  {
+    "id": "golden-ratio",
+    "title": "Golden Ratio Calculator",
+    "categories": [
+      "developer",
+      "design",
+      "utilities"
+    ],
+    "url": "/tools/golden-ratio/"
+  },
+  {
+    "id": "number-base-converter",
+    "title": "Number Base Converter",
+    "categories": [
+      "developer",
+      "utilities"
+    ],
+    "url": "/tools/number-base-converter/"
+  },
+  {
+    "id": "random-string",
+    "title": "Random String Generator",
+    "categories": [
+      "developer",
+      "security"
+    ],
+    "url": "/tools/random-string/"
+  },
+  {
+    "id": "secret-generator",
+    "title": "Secret Key Generator",
+    "categories": [
+      "developer",
+      "security"
+    ],
+    "url": "/tools/secret-generator/"
+  },
+  {
+    "id": "file-hash",
+    "title": "File Hash / Checksum",
+    "categories": [
+      "developer",
+      "files",
+      "security"
+    ],
+    "url": "/tools/file-hash/"
+  },
+  {
+    "id": "totp-generator",
+    "title": "2FA Code Generator (TOTP)",
+    "categories": [
+      "developer",
+      "security"
+    ],
+    "url": "/tools/totp-generator/"
+  },
+  {
+    "id": "key-pair-generator",
+    "title": "Key Pair Generator",
+    "categories": [
+      "developer",
+      "security"
+    ],
+    "url": "/tools/key-pair-generator/"
+  },
+  {
+    "id": "ssh-key-generator",
+    "title": "SSH Key Generator",
+    "categories": [
+      "developer",
+      "security"
+    ],
+    "url": "/tools/ssh-key-generator/"
+  },
+  {
+    "id": "rsa-key-generator",
+    "title": "RSA Key Generator",
+    "categories": [
+      "developer",
+      "security"
+    ],
+    "url": "/tools/rsa-key-generator/"
+  },
+  {
+    "id": "og-image-maker",
+    "title": "Open Graph Image (1200×630)",
+    "categories": [
+      "developer",
+      "social"
+    ],
+    "url": "/tools/og-image-maker/"
+  },
+  {
+    "id": "markdown-editor",
+    "title": "Markdown Editor",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/markdown-editor/"
+  },
+  {
+    "id": "text-cleaner",
+    "title": "Text Cleaner",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/text-cleaner/"
+  },
+  {
+    "id": "markdown-preview",
+    "title": "Markdown Preview",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/markdown-preview/"
+  },
+  {
+    "id": "text-analyzer",
+    "title": "Text Analyzer",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/text-analyzer/"
+  },
+  {
+    "id": "word-counter",
+    "title": "Word Counter",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/word-counter/"
+  },
+  {
+    "id": "character-counter",
+    "title": "Character Counter",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/character-counter/"
+  },
+  {
+    "id": "reading-time",
+    "title": "Reading Time",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/reading-time/"
+  },
+  {
+    "id": "remove-duplicate-lines",
+    "title": "Remove Duplicate Lines",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/remove-duplicate-lines/"
+  },
+  {
+    "id": "sort-lines",
+    "title": "Sort Lines",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/sort-lines/"
+  },
+  {
+    "id": "reverse-lines",
+    "title": "Reverse Lines",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/reverse-lines/"
+  },
+  {
+    "id": "remove-empty-lines",
+    "title": "Remove Empty Lines",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/remove-empty-lines/"
+  },
+  {
+    "id": "extract-urls",
+    "title": "Extract URLs",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/extract-urls/"
+  },
+  {
+    "id": "extract-emails",
+    "title": "Extract Emails",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/extract-emails/"
+  },
+  {
+    "id": "extract-hashtags",
+    "title": "Extract Hashtags",
+    "categories": [
+      "text",
+      "social"
+    ],
+    "url": "/tools/extract-hashtags/"
+  },
+  {
+    "id": "extract-mentions",
+    "title": "Extract Mentions",
+    "categories": [
+      "text",
+      "social"
+    ],
+    "url": "/tools/extract-mentions/"
+  },
+  {
+    "id": "case-converter",
+    "title": "Case Converter",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/case-converter/"
+  },
+  {
+    "id": "lorem-ipsum",
+    "title": "Lorem Ipsum",
+    "categories": [
+      "text",
+      "design"
+    ],
+    "url": "/tools/lorem-ipsum/"
+  },
+  {
+    "id": "text-diff",
+    "title": "Text Diff",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/text-diff/"
+  },
+  {
+    "id": "find-replace",
+    "title": "Find & Replace",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/find-replace/"
+  },
+  {
+    "id": "line-numbers",
+    "title": "Line Numbers",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/line-numbers/"
+  },
+  {
+    "id": "markdown-to-html",
+    "title": "Markdown to HTML",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/markdown-to-html/"
+  },
+  {
+    "id": "html-to-markdown",
+    "title": "HTML to Markdown",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/html-to-markdown/"
+  },
+  {
+    "id": "markdown-toc",
+    "title": "Markdown TOC Generator",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/markdown-toc/"
+  },
+  {
+    "id": "markdown-link-extractor",
+    "title": "Markdown Link Extractor",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/markdown-link-extractor/"
+  },
+  {
+    "id": "markdown-formatter",
+    "title": "Markdown Formatter",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/markdown-formatter/"
+  },
+  {
+    "id": "duplicate-word-finder",
+    "title": "Duplicate Word Finder",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/duplicate-word-finder/"
+  },
+  {
+    "id": "repeated-phrase-finder",
+    "title": "Repeated Phrase Finder",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/repeated-phrase-finder/"
+  },
+  {
+    "id": "shuffle-lines",
+    "title": "Shuffle Lines",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/shuffle-lines/"
+  },
+  {
+    "id": "trim-whitespace",
+    "title": "Trim Whitespace",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/trim-whitespace/"
+  },
+  {
+    "id": "remove-extra-spaces",
+    "title": "Remove Extra Spaces",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/remove-extra-spaces/"
+  },
+  {
+    "id": "strip-html-tags",
+    "title": "Strip HTML Tags",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/strip-html-tags/"
+  },
+  {
+    "id": "smart-quotes",
+    "title": "Smart Quotes to Straight",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/smart-quotes/"
+  },
+  {
+    "id": "extract-numbers",
+    "title": "Extract Numbers",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/extract-numbers/"
+  },
+  {
+    "id": "extract-phone-numbers",
+    "title": "Extract Phone Numbers",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/extract-phone-numbers/"
+  },
+  {
+    "id": "sentence-counter",
+    "title": "Sentence Counter",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/sentence-counter/"
+  },
+  {
+    "id": "paragraph-counter",
+    "title": "Paragraph Counter",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/paragraph-counter/"
+  },
+  {
+    "id": "line-counter",
+    "title": "Line Counter",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/line-counter/"
+  },
+  {
+    "id": "markdown-diff",
+    "title": "Markdown Diff",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/markdown-diff/"
+  },
+  {
+    "id": "fancy-text-generator",
+    "title": "Fancy Text Generator",
+    "categories": [
+      "text",
+      "social"
+    ],
+    "url": "/tools/fancy-text-generator/"
+  },
+  {
+    "id": "bold-text-generator",
+    "title": "Bold Text Generator",
+    "categories": [
+      "text",
+      "social"
+    ],
+    "url": "/tools/bold-text-generator/"
+  },
+  {
+    "id": "italic-text-generator",
+    "title": "Italic Text Generator",
+    "categories": [
+      "text",
+      "social"
+    ],
+    "url": "/tools/italic-text-generator/"
+  },
+  {
+    "id": "cursive-text-generator",
+    "title": "Cursive Text Generator",
+    "categories": [
+      "text",
+      "social"
+    ],
+    "url": "/tools/cursive-text-generator/"
+  },
+  {
+    "id": "strikethrough-text",
+    "title": "Strikethrough Text",
+    "categories": [
+      "text",
+      "social"
+    ],
+    "url": "/tools/strikethrough-text/"
+  },
+  {
+    "id": "upside-down-text",
+    "title": "Upside Down Text",
+    "categories": [
+      "text",
+      "social"
+    ],
+    "url": "/tools/upside-down-text/"
+  },
+  {
+    "id": "small-caps-text",
+    "title": "Small Caps Text",
+    "categories": [
+      "text",
+      "social"
+    ],
+    "url": "/tools/small-caps-text/"
+  },
+  {
+    "id": "bubble-text",
+    "title": "Bubble Text",
+    "categories": [
+      "text",
+      "social"
+    ],
+    "url": "/tools/bubble-text/"
+  },
+  {
+    "id": "fancy-to-plain-text",
+    "title": "Fancy Text to Plain Text",
+    "categories": [
+      "text"
+    ],
+    "url": "/tools/fancy-to-plain-text/"
+  },
+  {
+    "id": "text-redactor",
+    "title": "Text Redactor",
+    "categories": [
+      "text",
+      "security"
+    ],
+    "url": "/tools/text-redactor/"
+  },
+  {
+    "id": "encrypt-text",
+    "title": "Encrypt Text",
+    "categories": [
+      "text",
+      "security"
+    ],
+    "url": "/tools/encrypt-text/"
+  },
+  {
+    "id": "decrypt-text",
+    "title": "Decrypt Text",
+    "categories": [
+      "text",
+      "security"
+    ],
+    "url": "/tools/decrypt-text/"
+  },
+  {
+    "id": "gradient-generator",
+    "title": "Gradient Generator",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/gradient-generator/"
+  },
+  {
+    "id": "svg-tools",
+    "title": "SVG Viewer",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/svg-tools/"
+  },
+  {
+    "id": "palette-generator",
+    "title": "Palette Generator",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/palette-generator/"
+  },
+  {
+    "id": "css-shadow",
+    "title": "Shadow Generator",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/css-shadow/"
+  },
+  {
+    "id": "border-radius",
+    "title": "Border Radius",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/border-radius/"
+  },
+  {
+    "id": "type-scale",
+    "title": "Type Scale",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/type-scale/"
+  },
+  {
+    "id": "font-pairing",
+    "title": "Font Pairing",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/font-pairing/"
+  },
+  {
+    "id": "font-inspector",
+    "title": "Font Preview",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/font-inspector/"
+  },
+  {
+    "id": "svg-optimizer",
+    "title": "SVG Optimizer",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/svg-optimizer/"
+  },
+  {
+    "id": "svg-inspector",
+    "title": "SVG Inspector",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/svg-inspector/"
+  },
+  {
+    "id": "spacing-calculator",
+    "title": "Spacing Calculator",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/spacing-calculator/"
+  },
+  {
+    "id": "text-shadow-generator",
+    "title": "Text Shadow Generator",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/text-shadow-generator/"
+  },
+  {
+    "id": "glassmorphism-generator",
+    "title": "Glassmorphism Generator",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/glassmorphism-generator/"
+  },
+  {
+    "id": "neumorphism-generator",
+    "title": "Neumorphism Generator",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/neumorphism-generator/"
+  },
+  {
+    "id": "neo-brutalism-generator",
+    "title": "Neo-Brutalism Generator",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/neo-brutalism-generator/"
+  },
+  {
+    "id": "css-button-generator",
+    "title": "CSS Button Generator",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/css-button-generator/"
+  },
+  {
+    "id": "css-blob-generator",
+    "title": "CSS Blob Generator",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/css-blob-generator/"
+  },
+  {
+    "id": "css-noise-generator",
+    "title": "CSS Noise Generator",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/css-noise-generator/"
+  },
+  {
+    "id": "responsive-font-calculator",
+    "title": "Responsive Font Calculator",
+    "categories": [
+      "design"
+    ],
+    "url": "/tools/responsive-font-calculator/"
+  },
+  {
+    "id": "aspect-ratio",
+    "title": "Aspect Ratio Calculator",
+    "categories": [
+      "design",
+      "utilities"
+    ],
+    "url": "/tools/aspect-ratio/"
+  },
+  {
+    "id": "dpi-calculator",
+    "title": "DPI & Print Size",
+    "categories": [
+      "design",
+      "utilities"
+    ],
+    "url": "/tools/dpi-calculator/"
+  },
+  {
+    "id": "file-inspector",
+    "title": "File Inspector",
+    "categories": [
+      "files",
+      "security"
+    ],
+    "url": "/tools/file-inspector/"
+  },
+  {
+    "id": "zip-tool",
+    "title": "ZIP Extractor",
+    "categories": [
+      "files"
+    ],
+    "url": "/tools/zip-tool/"
+  },
+  {
+    "id": "zip-create",
+    "title": "ZIP Creator",
+    "categories": [
+      "files"
+    ],
+    "url": "/tools/zip-create/"
+  },
+  {
+    "id": "file-type-detector",
+    "title": "File Type Detector",
+    "categories": [
+      "files"
+    ],
+    "url": "/tools/file-type-detector/"
+  },
+  {
+    "id": "file-size-analyzer",
+    "title": "File Size Analyzer",
+    "categories": [
+      "files"
+    ],
+    "url": "/tools/file-size-analyzer/"
+  },
+  {
+    "id": "batch-rename",
+    "title": "Batch Rename",
+    "categories": [
+      "files"
+    ],
+    "url": "/tools/batch-rename/"
+  },
+  {
+    "id": "duplicate-files",
+    "title": "Duplicate File Finder",
+    "categories": [
+      "files"
+    ],
+    "url": "/tools/duplicate-files/"
+  },
+  {
+    "id": "file-compare",
+    "title": "File Compare",
+    "categories": [
+      "files"
+    ],
+    "url": "/tools/file-compare/"
+  },
+  {
+    "id": "folder-inspector",
+    "title": "Folder Overview",
+    "categories": [
+      "files"
+    ],
+    "url": "/tools/folder-inspector/"
+  },
+  {
+    "id": "zip-browser",
+    "title": "Archive Browser",
+    "categories": [
+      "files"
+    ],
+    "url": "/tools/zip-browser/"
+  },
+  {
+    "id": "encrypt-file",
+    "title": "Encrypt File",
+    "categories": [
+      "files",
+      "security"
+    ],
+    "url": "/tools/encrypt-file/"
+  },
+  {
+    "id": "decrypt-file",
+    "title": "Decrypt File",
+    "categories": [
+      "files",
+      "security"
+    ],
+    "url": "/tools/decrypt-file/"
+  },
+  {
+    "id": "unit-converter",
+    "title": "Unit Converter",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/unit-converter/"
+  },
+  {
+    "id": "compound-interest",
+    "title": "Compound Interest",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/compound-interest/"
+  },
+  {
+    "id": "qr-generator",
+    "title": "QR Code Generator",
+    "categories": [
+      "utilities",
+      "business",
+      "social"
+    ],
+    "url": "/tools/qr-generator/"
+  },
+  {
+    "id": "length-converter",
+    "title": "Length Converter",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/length-converter/"
+  },
+  {
+    "id": "weight-converter",
+    "title": "Weight Converter",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/weight-converter/"
+  },
+  {
+    "id": "temperature-converter",
+    "title": "Temperature Converter",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/temperature-converter/"
+  },
+  {
+    "id": "speed-converter",
+    "title": "Speed Converter",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/speed-converter/"
+  },
+  {
+    "id": "area-converter",
+    "title": "Area Converter",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/area-converter/"
+  },
+  {
+    "id": "volume-converter",
+    "title": "Volume Converter",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/volume-converter/"
+  },
+  {
+    "id": "bytes-converter",
+    "title": "Bytes Converter",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/bytes-converter/"
+  },
+  {
+    "id": "percentage-calculator",
+    "title": "Percentage Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/percentage-calculator/"
+  },
+  {
+    "id": "percentage-change",
+    "title": "Percentage Change",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/percentage-change/"
+  },
+  {
+    "id": "ratio-calculator",
+    "title": "Ratio Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/ratio-calculator/"
+  },
+  {
+    "id": "cagr-calculator",
+    "title": "CAGR Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/cagr-calculator/"
+  },
+  {
+    "id": "loan-calculator",
+    "title": "Loan Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/loan-calculator/"
+  },
+  {
+    "id": "emi-calculator",
+    "title": "EMI Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/emi-calculator/"
+  },
+  {
+    "id": "discount-calculator",
+    "title": "Discount Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/discount-calculator/"
+  },
+  {
+    "id": "tip-calculator",
+    "title": "Tip Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/tip-calculator/"
+  },
+  {
+    "id": "time-calculator",
+    "title": "Time Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/time-calculator/"
+  },
+  {
+    "id": "date-difference",
+    "title": "Date Difference",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/date-difference/"
+  },
+  {
+    "id": "timezone-converter",
+    "title": "Time Zone Converter",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/timezone-converter/"
+  },
+  {
+    "id": "resolution-calculator",
+    "title": "Resolution Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/resolution-calculator/"
+  },
+  {
+    "id": "scientific-calculator",
+    "title": "Scientific Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/scientific-calculator/"
+  },
+  {
+    "id": "simple-interest",
+    "title": "Simple Interest",
+    "categories": [
+      "utilities",
+      "business"
+    ],
+    "url": "/tools/simple-interest/"
+  },
+  {
+    "id": "sip-calculator",
+    "title": "SIP Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/sip-calculator/"
+  },
+  {
+    "id": "inflation-calculator",
+    "title": "Inflation Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/inflation-calculator/"
+  },
+  {
+    "id": "savings-goal",
+    "title": "Savings Goal Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/savings-goal/"
+  },
+  {
+    "id": "rule-of-72",
+    "title": "Rule of 72",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/rule-of-72/"
+  },
+  {
+    "id": "unit-price",
+    "title": "Unit Price Comparison",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/unit-price/"
+  },
+  {
+    "id": "vat-calculator",
+    "title": "VAT / GST / Sales Tax",
+    "categories": [
+      "utilities",
+      "business"
+    ],
+    "url": "/tools/vat-calculator/"
+  },
+  {
+    "id": "average-calculator",
+    "title": "Average Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/average-calculator/"
+  },
+  {
+    "id": "weighted-average",
+    "title": "Weighted Average",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/weighted-average/"
+  },
+  {
+    "id": "prime-checker",
+    "title": "Prime Number Checker",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/prime-checker/"
+  },
+  {
+    "id": "gcd-lcm",
+    "title": "GCD & LCM Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/gcd-lcm/"
+  },
+  {
+    "id": "factorial-calculator",
+    "title": "Factorial Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/factorial-calculator/"
+  },
+  {
+    "id": "exponent-calculator",
+    "title": "Exponent & Root Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/exponent-calculator/"
+  },
+  {
+    "id": "logarithm-calculator",
+    "title": "Logarithm Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/logarithm-calculator/"
+  },
+  {
+    "id": "modulo-calculator",
+    "title": "Modulo Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/modulo-calculator/"
+  },
+  {
+    "id": "quadratic-solver",
+    "title": "Quadratic Equation Solver",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/quadratic-solver/"
+  },
+  {
+    "id": "fraction-calculator",
+    "title": "Fraction Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/fraction-calculator/"
+  },
+  {
+    "id": "split-bill",
+    "title": "Split Bill Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/split-bill/"
+  },
+  {
+    "id": "proportion-calculator",
+    "title": "Proportion Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/proportion-calculator/"
+  },
+  {
+    "id": "mortgage-calculator",
+    "title": "Mortgage Calculator",
+    "categories": [
+      "utilities",
+      "business"
+    ],
+    "url": "/tools/mortgage-calculator/"
+  },
+  {
+    "id": "world-clock",
+    "title": "World Clock",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/world-clock/"
+  },
+  {
+    "id": "wifi-qr",
+    "title": "Wi-Fi QR Code",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/wifi-qr/"
+  },
+  {
+    "id": "vcard-qr",
+    "title": "Contact QR Code (vCard)",
+    "categories": [
+      "utilities",
+      "business"
+    ],
+    "url": "/tools/vcard-qr/"
+  },
+  {
+    "id": "qr-scanner",
+    "title": "QR Code Scanner",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/qr-scanner/"
+  },
+  {
+    "id": "barcode-generator",
+    "title": "Barcode Generator",
+    "categories": [
+      "utilities",
+      "business"
+    ],
+    "url": "/tools/barcode-generator/"
+  },
+  {
+    "id": "ean-barcode",
+    "title": "EAN-13 Barcode",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/ean-barcode/"
+  },
+  {
+    "id": "upc-barcode",
+    "title": "UPC-A Barcode",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/upc-barcode/"
+  },
+  {
+    "id": "week-number",
+    "title": "Week Number",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/week-number/"
+  },
+  {
+    "id": "iso-8601-formatter",
+    "title": "ISO 8601 Formatter",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/iso-8601-formatter/"
+  },
+  {
+    "id": "relative-time",
+    "title": "Relative Time",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/relative-time/"
+  },
+  {
+    "id": "countdown-timer",
+    "title": "Countdown",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/countdown-timer/"
+  },
+  {
+    "id": "duration-calculator",
+    "title": "Duration Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/duration-calculator/"
+  },
+  {
+    "id": "working-days",
+    "title": "Working Days Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/working-days/"
+  },
+  {
+    "id": "add-days",
+    "title": "Add / Subtract Days",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/add-days/"
+  },
+  {
+    "id": "random-number",
+    "title": "Random Number Generator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/random-number/"
+  },
+  {
+    "id": "random-color",
+    "title": "Random Color Generator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/random-color/"
+  },
+  {
+    "id": "random-name",
+    "title": "Random Name Generator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/random-name/"
+  },
+  {
+    "id": "random-picker",
+    "title": "Random Picker",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/random-picker/"
+  },
+  {
+    "id": "dice-roller",
+    "title": "Dice Roller & Coin Flip",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/dice-roller/"
+  },
+  {
+    "id": "roman-numerals",
+    "title": "Roman Numeral Converter",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/roman-numerals/"
+  },
+  {
+    "id": "number-to-words",
+    "title": "Number to Words",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/number-to-words/"
+  },
+  {
+    "id": "amount-in-words",
+    "title": "Amount in Words (Cheque Writer)",
+    "categories": [
+      "utilities",
+      "business"
+    ],
+    "url": "/tools/amount-in-words/"
+  },
+  {
+    "id": "stopwatch",
+    "title": "Stopwatch",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/stopwatch/"
+  },
+  {
+    "id": "timer",
+    "title": "Countdown Timer",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/timer/"
+  },
+  {
+    "id": "pomodoro-timer",
+    "title": "Pomodoro Timer",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/pomodoro-timer/"
+  },
+  {
+    "id": "bmi-calculator",
+    "title": "BMI Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/bmi-calculator/"
+  },
+  {
+    "id": "calorie-calculator",
+    "title": "Calorie Calculator (TDEE)",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/calorie-calculator/"
+  },
+  {
+    "id": "age-calculator",
+    "title": "Age Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/age-calculator/"
+  },
+  {
+    "id": "fuel-cost-calculator",
+    "title": "Fuel Cost Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/fuel-cost-calculator/"
+  },
+  {
+    "id": "electricity-cost-calculator",
+    "title": "Electricity Cost Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/electricity-cost-calculator/"
+  },
+  {
+    "id": "pace-calculator",
+    "title": "Running Pace Calculator",
+    "categories": [
+      "utilities"
+    ],
+    "url": "/tools/pace-calculator/"
+  },
+  {
+    "id": "tone-generator",
+    "title": "Tone Generator",
+    "categories": [
+      "utilities",
+      "media"
+    ],
+    "url": "/tools/tone-generator/"
+  },
+  {
+    "id": "noise-generator",
+    "title": "White / Pink / Brown Noise",
+    "categories": [
+      "utilities",
+      "media"
+    ],
+    "url": "/tools/noise-generator/"
+  },
+  {
+    "id": "metronome",
+    "title": "Metronome",
+    "categories": [
+      "utilities",
+      "media"
+    ],
+    "url": "/tools/metronome/"
+  },
+  {
+    "id": "salary-calculator",
+    "title": "Hourly ↔ Annual Salary",
+    "categories": [
+      "utilities",
+      "business"
+    ],
+    "url": "/tools/salary-calculator/"
+  },
+  {
+    "id": "roi-calculator",
+    "title": "ROI Calculator",
+    "categories": [
+      "utilities",
+      "business"
+    ],
+    "url": "/tools/roi-calculator/"
+  },
+  {
+    "id": "freelance-rate-calculator",
+    "title": "Freelance Rate Calculator",
+    "categories": [
+      "utilities",
+      "business"
+    ],
+    "url": "/tools/freelance-rate-calculator/"
+  },
+  {
+    "id": "invoice-generator",
+    "title": "Invoice Generator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/invoice-generator/"
+  },
+  {
+    "id": "receipt-generator",
+    "title": "Receipt Generator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/receipt-generator/"
+  },
+  {
+    "id": "quote-generator",
+    "title": "Quote / Estimate Generator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/quote-generator/"
+  },
+  {
+    "id": "bill-generator",
+    "title": "Simple Bill Generator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/bill-generator/"
+  },
+  {
+    "id": "expense-report",
+    "title": "Expense Report",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/expense-report/"
+  },
+  {
+    "id": "packing-slip",
+    "title": "Packing Slip",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/packing-slip/"
+  },
+  {
+    "id": "profit-margin",
+    "title": "Profit Margin Calculator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/profit-margin/"
+  },
+  {
+    "id": "markup-calculator",
+    "title": "Markup Calculator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/markup-calculator/"
+  },
+  {
+    "id": "break-even-calculator",
+    "title": "Break-even Calculator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/break-even-calculator/"
+  },
+  {
+    "id": "revenue-calculator",
+    "title": "Revenue Calculator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/revenue-calculator/"
+  },
+  {
+    "id": "commission-calculator",
+    "title": "Commission Calculator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/commission-calculator/"
+  },
+  {
+    "id": "roas-calculator",
+    "title": "ROAS Calculator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/roas-calculator/"
+  },
+  {
+    "id": "conversion-rate",
+    "title": "Conversion Rate Calculator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/conversion-rate/"
+  },
+  {
+    "id": "ctr-calculator",
+    "title": "CTR Calculator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/ctr-calculator/"
+  },
+  {
+    "id": "cpm-calculator",
+    "title": "CPM Calculator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/cpm-calculator/"
+  },
+  {
+    "id": "cpc-calculator",
+    "title": "CPC Calculator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/cpc-calculator/"
+  },
+  {
+    "id": "invoice-hours",
+    "title": "Timesheet to Invoice",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/invoice-hours/"
+  },
+  {
+    "id": "purchase-order",
+    "title": "Purchase Order Generator",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/purchase-order/"
+  },
+  {
+    "id": "proforma-invoice",
+    "title": "Proforma Invoice",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/proforma-invoice/"
+  },
+  {
+    "id": "credit-note",
+    "title": "Credit Note",
+    "categories": [
+      "business"
+    ],
+    "url": "/tools/credit-note/"
+  },
+  {
+    "id": "social-image-maker",
+    "title": "Social Image Maker",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/social-image-maker/"
+  },
+  {
+    "id": "social-character-counter",
+    "title": "Social Character Counter",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/social-character-counter/"
+  },
+  {
+    "id": "caption-formatter",
+    "title": "Caption Formatter",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/caption-formatter/"
+  },
+  {
+    "id": "social-image-resizer",
+    "title": "Social Image Resizer",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/social-image-resizer/"
+  },
+  {
+    "id": "instagram-post-image",
+    "title": "Instagram Post (1080×1080)",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/instagram-post-image/"
+  },
+  {
+    "id": "instagram-story-image",
+    "title": "Instagram Story (1080×1920)",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/instagram-story-image/"
+  },
+  {
+    "id": "x-post-image",
+    "title": "X / Twitter Post Image (1600×900)",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/x-post-image/"
+  },
+  {
+    "id": "x-header-image",
+    "title": "X / Twitter Header (1500×500)",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/x-header-image/"
+  },
+  {
+    "id": "linkedin-post-image",
+    "title": "LinkedIn Post (1200×627)",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/linkedin-post-image/"
+  },
+  {
+    "id": "linkedin-banner-image",
+    "title": "LinkedIn Banner (1584×396)",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/linkedin-banner-image/"
+  },
+  {
+    "id": "youtube-thumbnail-image",
+    "title": "YouTube Thumbnail (1280×720)",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/youtube-thumbnail-image/"
+  },
+  {
+    "id": "youtube-banner-image",
+    "title": "YouTube Banner (2560×1440)",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/youtube-banner-image/"
+  },
+  {
+    "id": "profile-picture-maker",
+    "title": "Profile Picture Maker",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/profile-picture-maker/"
+  },
+  {
+    "id": "line-break-formatter",
+    "title": "Line Break Formatter",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/line-break-formatter/"
+  },
+  {
+    "id": "hashtag-formatter",
+    "title": "Hashtag Formatter",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/hashtag-formatter/"
+  },
+  {
+    "id": "thread-splitter",
+    "title": "Thread Splitter",
+    "categories": [
+      "social"
+    ],
+    "url": "/tools/thread-splitter/"
+  },
+  {
+    "id": "password-generator",
+    "title": "Password Generator",
+    "categories": [
+      "security"
+    ],
+    "url": "/tools/password-generator/"
+  },
+  {
+    "id": "passphrase-generator",
+    "title": "Passphrase Generator",
+    "categories": [
+      "security"
+    ],
+    "url": "/tools/passphrase-generator/"
+  },
+  {
+    "id": "jwt-inspect",
+    "title": "Token Inspector",
+    "categories": [
+      "security"
+    ],
+    "url": "/tools/jwt-inspect/"
+  },
+  {
+    "id": "random-hex",
+    "title": "Random Hex Generator",
+    "categories": [
+      "security"
+    ],
+    "url": "/tools/random-hex/"
+  },
+  {
+    "id": "random-base64",
+    "title": "Random Base64 / Key Generator",
+    "categories": [
+      "security"
+    ],
+    "url": "/tools/random-base64/"
+  },
+  {
+    "id": "pin-generator",
+    "title": "PIN Generator",
+    "categories": [
+      "security"
+    ],
+    "url": "/tools/pin-generator/"
+  },
+  {
+    "id": "audio-inspector",
+    "title": "Audio Inspector",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/audio-inspector/"
+  },
+  {
+    "id": "audio-trimmer",
+    "title": "Audio Trimmer",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/audio-trimmer/"
+  },
+  {
+    "id": "video-frames",
+    "title": "Video Frame Extractor",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/video-frames/"
+  },
+  {
+    "id": "audio-waveform",
+    "title": "Waveform Viewer",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/audio-waveform/"
+  },
+  {
+    "id": "video-inspector",
+    "title": "Video Metadata",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/video-inspector/"
+  },
+  {
+    "id": "video-thumbnails",
+    "title": "Video Thumbnails",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/video-thumbnails/"
+  },
+  {
+    "id": "video-to-gif",
+    "title": "Video to GIF",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/video-to-gif/"
+  },
+  {
+    "id": "audio-spectrogram",
+    "title": "Audio Spectrogram",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/audio-spectrogram/"
+  },
+  {
+    "id": "extract-audio",
+    "title": "Extract Audio from Video",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/extract-audio/"
+  },
+  {
+    "id": "audio-volume",
+    "title": "Change Audio Volume",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/audio-volume/"
+  },
+  {
+    "id": "audio-fade",
+    "title": "Audio Fade In / Out",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/audio-fade/"
+  },
+  {
+    "id": "video-trim",
+    "title": "Trim Video",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/video-trim/"
+  },
+  {
+    "id": "video-crop",
+    "title": "Crop Video",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/video-crop/"
+  },
+  {
+    "id": "video-compress",
+    "title": "Compress Video",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/video-compress/"
+  },
+  {
+    "id": "video-resize",
+    "title": "Resize Video",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/video-resize/"
+  },
+  {
+    "id": "mute-video",
+    "title": "Remove Audio from Video",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/mute-video/"
+  },
+  {
+    "id": "screen-recorder",
+    "title": "Screen Recorder",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/screen-recorder/"
+  },
+  {
+    "id": "webcam-recorder",
+    "title": "Webcam Recorder",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/webcam-recorder/"
+  },
+  {
+    "id": "voice-recorder",
+    "title": "Voice Recorder",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/voice-recorder/"
+  },
+  {
+    "id": "audio-speed",
+    "title": "Change Audio Speed",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/audio-speed/"
+  },
+  {
+    "id": "audio-tempo",
+    "title": "Change Tempo (Keep Pitch)",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/audio-tempo/"
+  },
+  {
+    "id": "audio-pitch",
+    "title": "Pitch Shifter",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/audio-pitch/"
+  },
+  {
+    "id": "reverse-audio",
+    "title": "Reverse Audio",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/reverse-audio/"
+  },
+  {
+    "id": "normalize-audio",
+    "title": "Normalize Audio",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/normalize-audio/"
+  },
+  {
+    "id": "remove-silence",
+    "title": "Remove Silence",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/remove-silence/"
+  },
+  {
+    "id": "stereo-to-mono",
+    "title": "Stereo ↔ Mono",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/stereo-to-mono/"
+  },
+  {
+    "id": "audio-converter",
+    "title": "Audio to WAV Converter",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/audio-converter/"
+  },
+  {
+    "id": "audio-joiner",
+    "title": "Audio Joiner",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/audio-joiner/"
+  },
+  {
+    "id": "frequency-sweep",
+    "title": "Frequency Sweep",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/frequency-sweep/"
+  },
+  {
+    "id": "binaural-beats",
+    "title": "Binaural Beats",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/binaural-beats/"
+  },
+  {
+    "id": "dtmf-generator",
+    "title": "DTMF Tone Generator",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/dtmf-generator/"
+  },
+  {
+    "id": "video-rotate",
+    "title": "Rotate / Flip Video",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/video-rotate/"
+  },
+  {
+    "id": "video-speed",
+    "title": "Change Video Speed",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/video-speed/"
+  },
+  {
+    "id": "video-converter",
+    "title": "Video Converter (WebM / MP4)",
+    "categories": [
+      "media"
+    ],
+    "url": "/tools/video-converter/"
+  }
+]

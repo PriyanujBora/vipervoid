@@ -1,0 +1,9 @@
+.batch-queue { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem }
+.batch-queue li { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; border: 1px solid var(--line, var(--drop-line)); border-radius: .65rem; padding: .45rem }
+.batch-queue img { width: 3rem; height: 3rem; object-fit: contain }
+.batch-item-name { flex: 1 1 6rem; min-width: 0; overflow-wrap: anywhere }
+.batch-item-name small { display: block }
+.batch-item-actions { display: flex; flex-wrap: wrap; gap: .25rem }
+.batch-item-actions button { min-height: 44px }
+#custom-editor .field-grid [hidden] { display: none }
+
