@@ -1,3 +1,5 @@
+import { enhanceToolPresets } from './tool-presets.js';
+
 const enhancedColors = new WeakSet();
 const enhancedRanges = new WeakSet();
 const enhancedPasswords = new WeakSet();
@@ -578,6 +580,8 @@ export function initCustomControls(root = document.body) {
     for (const el of node.querySelectorAll('input[type="password"]')) enhancePassword(el);
     const ti = node.querySelector('#text-input');
     if (ti) enhanceTextInput(ti);
+    const toolForm = node.matches('form#tool-form[toolname]') ? node : node.querySelector('form#tool-form[toolname]');
+    if (toolForm) enhanceToolPresets(toolForm);
   };
   scan(root);
   const onKeyDown = event => {

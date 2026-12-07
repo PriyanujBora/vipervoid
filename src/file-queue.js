@@ -66,7 +66,9 @@ async function probePdfThumb(entry, onThumb) {
     ]);
     if (entry.revoked) return;
     pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
-    const data = new Uint8Array(await entry.file.arrayBuffer());
+    const rawBuf = await (entry._ab ??= entry.file.arrayBuffer());
+    if (entry.revoked) return;
+    const data = new Uint8Array(rawBuf.slice(0));
     if (entry.revoked) return;
     task = pdfjs.getDocument({ data, isEvalSupported: false, ...assets.pdfAssets });
     const doc = await task.promise;
@@ -89,6 +91,7 @@ async function probePdfThumb(entry, onThumb) {
   } catch (err) {
     if (err?.name === 'PasswordException') entry.pdfProtected = true;
   } finally {
+    if (entry.pages !== undefined || entry.file.size >= 16 * 1024 * 1024) entry._ab = null;
     try { await task?.destroy(); } catch { /* ignore cleanup errors */ }
   }
 }
@@ -263,6 +266,7 @@ export function revokeEntries(entries) {
   for (const entry of entries || []) {
     if (!entry) continue;
     entry.revoked = true;
+    entry._ab = null;
     if (String(entry.uid) === activeAudioUid) stopInlineAudio();
     for (const key of ['previewUrl', 'thumbUrl', 'mediaUrl']) {
       if (!entry[key]) continue;

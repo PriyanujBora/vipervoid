@@ -1083,7 +1083,7 @@ async function addFiles(incoming, rememberInput = true) {
     for (const entry of kinds.filter(entry => entry.mime === 'application/pdf' && entry.file.size < 16 * 1024 * 1024)) {
       try {
         const { PDFDocument } = await import('pdf-lib');
-        const pdf = await PDFDocument.load(await entry.file.arrayBuffer(), { updateMetadata: false });
+        const pdf = await PDFDocument.load(await (entry._ab ??= entry.file.arrayBuffer()), { updateMetadata: false });
         entry.pages = pdf.getPageCount();
         const index = files.indexOf(entry);
         const metadata = index < 0 ? null : app.querySelector(`[data-file-metadata="${index}"]`);
@@ -1127,36 +1127,27 @@ function clearWorkspace() {
   clearOutput();
 }
 
-async function clearLocalData() {
-  if (!window.confirm('Clear saved settings, favorites, history, invoice templates and drafts, PDF recovery data and signatures, and workspace inputs from this device?')) return;
-  try {
-    if (app.querySelector('.workspace-frame')) {
-      cleanupEditor?.();
-      cleanupEditor = undefined;
-      app.querySelector('.workspace-frame').remove();
-    }
-    const [{ clearInvoiceWorkspace }, { clearPdfEditorStorage }] = await Promise.all([import('../integrations/invoice/workspace.js'), import('../integrations/pdf/clear-storage.js')]);
-    await Promise.all([clearInvoiceWorkspace(), clearPdfEditorStorage()]);
-    if (prefs.fileRetention !== 'off' || savedFiles.length) {
-      const { clearFiles } = await loadRetention();
-      await writeFileHistory(clearFiles);
-    }
-    try {
-      localStorage.removeItem('vipervoid.preferences');
-      localStorage.removeItem('vise.preferences');
-      localStorage.removeItem('jellykit.preferences');
-    } catch { /* Preferences remain in memory only. */ }
-    Object.assign(prefs, preferences());
-    savedFiles = [];
-    clearWorkspace();
-    applyPreferences();
-    render();
-    refreshSettings();
-    toast('Local data cleared');
-  } catch {
-    render();
-    toast('Browser storage could not be cleared.');
-  }
+function clearLocalData() {
+  return loadExtraPages().then(m => m.runClearLocalData({
+    clearEditor: () => {
+      if (app.querySelector('.workspace-frame')) {
+        cleanupEditor?.();
+        cleanupEditor = undefined;
+        app.querySelector('.workspace-frame').remove();
+      }
+    },
+    prefs,
+    preferences,
+    hasSavedFiles: () => savedFiles.length > 0,
+    clearSavedFiles: () => { savedFiles = []; },
+    loadRetention,
+    writeFileHistory,
+    clearWorkspace,
+    applyPreferences,
+    render,
+    refreshSettings,
+    toast,
+  })).catch(() => {});
 }
 
 async function openRemembered(id) {

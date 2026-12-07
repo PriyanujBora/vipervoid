@@ -6,6 +6,7 @@ import { markedText } from './redaction.js'
 import { perspectiveEditor } from './perspective.js'
 import { photoCropDialog } from './photo-crop-dialog.js'
 import { photoAdjustmentGroups } from './image-adjustments.js'
+import { mountPresetTabs } from '../tool-presets.js'
 
 function applyStudioStyles(container) {
   const styles = document.createElement('style')
@@ -405,6 +406,7 @@ export function imageStudio(tool) {
     for (const field of tool.fields) {
       if (tuningOutputs.has(field.key)) continue
       const input = control(field, values[field.key])
+      if (field.key) input.name = field.key
       inputs.set(field.key, input)
       grid.append(label(field.label, input))
       input.addEventListener('input', () => {
@@ -438,8 +440,37 @@ export function imageStudio(tool) {
     if (tool.id === 'photo-editor') layersRefresh = photoLayers(container, values, changed)
     committed = structuredClone(values)
     const useThumbnail = !editing && file.size > 8 * 1024 ** 2
-    if (useThumbnail) status.textContent = 'Large image. Export to see the edited result.'
-    else schedule()
+    if (tool.id === 'image-compress') {
+      mountPresetTabs({
+        container,
+        fieldsWrap: grid,
+        toolId: tool.id,
+        heading: 'Compression level',
+        defaultId: 'recommended',
+        presets: [
+          { id: 'extreme', title: 'Extreme compression', description: 'Smallest WebP file — 45% quality, scaled to max 1280 px', values: { format: 'webp', quality: 45, width: 0, maximumDimension: '1280' } },
+          { id: 'recommended', title: 'Recommended compression', recommended: true, description: 'Crisp WebP quality with strong savings — 78%, original size', values: { format: 'webp', quality: 78, width: 0, maximumDimension: 'Original' } },
+          { id: 'less', title: 'Less compression', description: 'High visual fidelity — 92% WebP at full original resolution', values: { format: 'webp', quality: 92, width: 0, maximumDimension: 'Original' } },
+        ],
+        readValues: () => ({ ...values }),
+        onApply(presetValues) {
+          for (const [key, val] of Object.entries(presetValues)) {
+            values[key] = val
+            const input = inputs.get(key)
+            if (input) {
+              input.value = String(val)
+              input.dispatchEvent(new Event('change', { bubbles: true }))
+            }
+          }
+          if (!useThumbnail) changed()
+        },
+      })
+      if (useThumbnail) status.textContent = 'Large image. Export to see the edited result.'
+    } else if (useThumbnail) {
+      status.textContent = 'Large image. Export to see the edited result.'
+    } else {
+      schedule()
+    }
 
     function setPreview(result) {
       const previous = currentUrl

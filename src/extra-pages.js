@@ -258,3 +258,37 @@ export function renderCatalogUpdate(ctx) {
   const results = app.querySelector('#catalog-results');
   if (results) results.innerHTML = catalogRows(scoped, ctx);
 }
+
+export async function runClearLocalData({
+  clearEditor, prefs, preferences, hasSavedFiles, clearSavedFiles,
+  loadRetention, writeFileHistory, clearWorkspace, applyPreferences, render, refreshSettings, toast,
+}) {
+  if (!window.confirm('Clear saved settings, favorites, history, invoice templates and drafts, PDF recovery data and signatures, and workspace inputs from this device?')) return;
+  try {
+    clearEditor();
+    const [{ clearInvoiceWorkspace }, { clearPdfEditorStorage }] = await Promise.all([
+      import('../integrations/invoice/workspace.js'),
+      import('../integrations/pdf/clear-storage.js'),
+    ]);
+    await Promise.all([clearInvoiceWorkspace(), clearPdfEditorStorage()]);
+    if (prefs.fileRetention !== 'off' || hasSavedFiles()) {
+      const { clearFiles } = await loadRetention();
+      await writeFileHistory(clearFiles);
+    }
+    try {
+      localStorage.removeItem('vipervoid.preferences');
+      localStorage.removeItem('vise.preferences');
+      localStorage.removeItem('jellykit.preferences');
+    } catch { /* Preferences remain in memory only. */ }
+    Object.assign(prefs, preferences());
+    clearSavedFiles();
+    clearWorkspace();
+    applyPreferences();
+    render();
+    refreshSettings();
+    toast('Local data cleared');
+  } catch {
+    render();
+    toast('Browser storage could not be cleared.');
+  }
+}
