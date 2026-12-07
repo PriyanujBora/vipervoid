@@ -52,7 +52,7 @@ function head(state, named, origin) {
   const info = pageInfo(state, named);
   const pathUrl = canonicalPath(state);
   const canonical = info.index ? fullUrl(origin, pathUrl) : '';
-  const img = fullUrl(origin, '/icon-512.png');
+  const img = fullUrl(origin, '/og-card.png');
   const baseSchema = structuredData(state, named, origin);
   let schema = baseSchema;
   if (state.view === 'tool' && !state.recipe) {
@@ -90,7 +90,7 @@ function head(state, named, origin) {
     tag('og:title', info.title, true),
     tag('og:description', info.description, true),
     ...(canonical ? [tag('og:url', canonical, true)] : []),
-    ...(img ? [tag('og:image', img, true), tag('og:image:width', '512', true), tag('og:image:height', '512', true), tag('og:image:alt', 'vipervoid local utility workbench', true)] : []),
+    ...(img ? [tag('og:image', img, true), tag('og:image:width', '1200', true), tag('og:image:height', '630', true), tag('og:image:alt', 'vipervoid local utility workbench', true)] : []),
     tag('twitter:card', img ? 'summary_large_image' : 'summary'),
     tag('twitter:title', info.title),
     tag('twitter:description', info.description),

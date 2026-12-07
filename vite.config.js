@@ -38,7 +38,7 @@ function offlineBundle() {
       const assets = walk(root).filter(p => {
         const path = relative(root, p).replaceAll("\\", "/");
         const appEntry = ['index.html', 'integrations/invoice/index.html', 'integrations/pdf/index.html'].includes(path);
-        return !path.startsWith('.vite/') && (!path.endsWith('.html') || appEntry) && !['sw.js','offline-assets.json','robots.txt','sitemap.xml','llms.txt','_headers','_redirects'].includes(path) && !path.startsWith('.well-known/');
+        return !path.startsWith('.vite/') && (!path.endsWith('.html') || appEntry) && !['sw.js','offline-assets.json','robots.txt','sitemap.xml','llms.txt','_headers','_redirects','og-card.png'].includes(path) && !path.startsWith('.well-known/');
       }).sort();
       const hash = createHash("sha256");
       for (const p of assets) hash.update(relative(root,p).replaceAll("\\","/")).update(readFileSync(p));

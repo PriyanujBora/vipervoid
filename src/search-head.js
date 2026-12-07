@@ -40,9 +40,10 @@ export function updateSearchHead(state, named, origin) {
   meta("og:title", info.title, true);
   meta("og:description", info.description, true);
   meta("og:url", origin && info.index ? url : "", true);
-  meta("og:image", origin ? origin + "/icon-512.png" : "", true);
-  meta("og:image:alt", origin ? "vipervoid" : "", true);
-  meta("twitter:card", "summary");
+  meta("og:image", origin ? origin + "/og-card.png" : "", true);
+  meta("og:image:alt", origin ? "vipervoid local utility workbench" : "", true);
+  meta("twitter:card", origin ? "summary_large_image" : "summary");
+  meta("twitter:image", origin ? origin + "/og-card.png" : "");
   attr(
     "link",
     'link[rel="canonical"]',
