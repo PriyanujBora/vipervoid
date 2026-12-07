@@ -159,6 +159,7 @@ let retentionMod;
 let extraPagesMod;
 let toolIconsMod;
 let spotlightMod;
+let fileQueueMod;
 
 const fileExtAliases = [['jpg', 'jpeg'], ['tif', 'tiff'], ['heif', 'heic']];
 function acceptsFile(entry, accepts = []) {
@@ -551,18 +552,9 @@ function tile(tool) {
 }
 
 const formatSize = bytes => bytes < 1024 ? `${bytes} B` : bytes < 1048576 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1048576).toFixed(1)} MB`;
-const fileMetadata = entry => `${(entry.extension || 'Unknown').toUpperCase()} · ${formatSize(entry.file.size)}${entry.pages ? ` · ${entry.pages} ${entry.pages === 1 ? 'page' : 'pages'}` : ''}`;
-
-function fileList(list = files, reorder = false) {
-  if (!list.length) return '';
-  return `<ul class="file-list" aria-label="Selected files">${list.map((entry, index) => {
-    const filename = escape(entry.file.name);
-    const order = reorder && list.length > 1 ? [
-      ['up', index - 1, 'earlier'], ['down', index + 1, 'later'],
-    ].map(([direction, destination, position]) => `<button type="button" class="icon-button" data-action="${direction}" data-index="${files.indexOf(entry)}" data-target-index="${files.indexOf(list[destination])}" aria-label="${prefs.locale === 'en' ? `Move ${filename} ${position}` : `${escape(t(position === 'earlier' ? 'movedEarlier' : 'movedLater'))} ${filename}`}" data-tooltip="Move ${position}" ${list[destination] ? '' : 'disabled'}>${icon(direction, 15)}</button>`).join('') : '';
-    return `<li><span class="file-list-icon">${icon(categoryIcon(entry.mime), 17)}</span><div><strong dir="auto">${filename}</strong><small data-file-metadata="${files.indexOf(entry)}">${escape(fileMetadata(entry))}</small></div><div class="file-buttons">${order}<button type="button" class="icon-button" data-action="remove" data-index="${files.indexOf(entry)}" aria-label="${escape(t('remove'))} ${filename}" data-tooltip="${escape(t('remove'))}">${icon('x', 16)}</button></div></li>`;
-  }).join('')}</ul>`;
-}
+const fileList = (list = files, reorder = false) => fileQueueMod ? fileQueueMod.renderFileList({
+  list, files, reorder, prefs, t, icon, categoryIcon, formatSize, escape,
+}) : '';
 
 function dropZone(compact = false) {
   return `<section class="drop-zone${compact ? ' compact' : ''}" aria-label="${escape(t('files'))}">
@@ -1036,8 +1028,14 @@ async function addFiles(incoming, rememberInput = true) {
   try {
     await appReady;
     await ensureCatalog();
-    const { detectFile } = await import('./detect.js');
+    const [{ detectFile }, fq] = await Promise.all([import('./detect.js'), import('./file-queue.js')]);
+    fileQueueMod = fq;
     const kinds = await Promise.all(incoming.map(detectFile));
+    fq.prepareEntries(kinds, entry => {
+      const idx = files.indexOf(entry);
+      const meta = idx < 0 ? null : app.querySelector(`[data-file-metadata="${idx}"]`);
+      if (meta) meta.textContent = fq.formatMetadata(entry, formatSize);
+    });
     for (const entry of kinds) files.push(entry);
     intake = 'files';
     error = '';
@@ -1070,7 +1068,7 @@ async function addFiles(incoming, rememberInput = true) {
         entry.pages = pdf.getPageCount();
         const index = files.indexOf(entry);
         const metadata = index < 0 ? null : app.querySelector(`[data-file-metadata="${index}"]`);
-        if (metadata) metadata.textContent = fileMetadata(entry);
+        if (metadata) metadata.textContent = fq.formatMetadata(entry, formatSize);
       } catch {
         // Extraction and conversion tools handle password and format errors when run.
       }
@@ -1084,6 +1082,7 @@ async function addFiles(incoming, rememberInput = true) {
 function reuseResult() {
   if (!output) return;
   const result = output;
+  fileQueueMod?.revokeEntries(files);
   files = [];
   input = '';
   inlinePaste = false;
@@ -1098,6 +1097,7 @@ function reuseResult() {
 }
 
 function clearWorkspace() {
+  fileQueueMod?.revokeEntries(files);
   files = [];
   input = '';
   inlinePaste = false;
@@ -1338,19 +1338,21 @@ app.addEventListener('click', event => {
       render();
       app.querySelector('[data-action="paste"]')?.focus();
       break;
-    case 'remove': files.splice(Number(button.dataset.index), 1); clearOutput(); generation++; working = false; render(); break;
-    case 'up':
-    case 'down': {
-      const index = Number(button.dataset.index);
-      const destination = Number(button.dataset.targetIndex);
-      [files[index], files[destination]] = [files[destination], files[index]];
-      clearOutput(); generation++; working = false;
-      render();
-      const destinationAction = app.querySelector(`[data-action="${button.dataset.action}"][data-index="${destination}"]:not(:disabled)`)
-        ?? app.querySelector(`[data-action="remove"][data-index="${destination}"]`);
-      destinationAction?.focus();
+    case 'remove': fileQueueMod?.revokeEntries(files.splice(Number(button.dataset.index), 1)); clearOutput(); generation++; working = false; render(); break;
+    case 'preview-file':
+      fileQueueMod?.openFileLightbox({ files, index: Number(button.dataset.index), icon, escape, formatSize, opener: button });
       break;
-    }
+    case 'up':
+    case 'down':
+      fileQueueMod?.animateReorder({
+        app,
+        files,
+        index: Number(button.dataset.index),
+        destination: Number(button.dataset.targetIndex),
+        action: button.dataset.action,
+        commit: () => { clearOutput(); generation++; working = false; render(); },
+      });
+      break;
     case 'favorite': {
       const id = state.id;
       prefs.favorites = prefs.favorites.includes(id) ? prefs.favorites.filter(item => item !== id) : [id, ...prefs.favorites];
