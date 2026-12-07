@@ -7,6 +7,16 @@ export function listenToHost(listener) {
     if (event.origin === location.origin && event.source === window.parent &&
       ['vipervoid:open', 'vipervoid:theme'].includes(event.data?.type)) listener(event.data);
   };
+  const onKeyDown = event => {
+    if (window.parent !== window && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      toHost('spotlight');
+    }
+  };
   window.addEventListener('message', receive);
-  return () => window.removeEventListener('message', receive);
+  window.addEventListener('keydown', onKeyDown);
+  return () => {
+    window.removeEventListener('message', receive);
+    window.removeEventListener('keydown', onKeyDown);
+  };
 }

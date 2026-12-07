@@ -38,7 +38,7 @@ function offlineBundle() {
       const assets = walk(root).filter(p => {
         const path = relative(root, p).replaceAll("\\", "/");
         const appEntry = ['index.html', 'integrations/invoice/index.html', 'integrations/pdf/index.html'].includes(path);
-        return !path.startsWith('.vite/') && (!path.endsWith('.html') || appEntry) && !['sw.js','offline-assets.json','robots.txt','sitemap.xml','llms.txt'].includes(path) && !path.startsWith('.well-known/');
+        return !path.startsWith('.vite/') && (!path.endsWith('.html') || appEntry) && !['sw.js','offline-assets.json','robots.txt','sitemap.xml','llms.txt','_headers','_redirects'].includes(path) && !path.startsWith('.well-known/');
       }).sort();
       const hash = createHash("sha256");
       for (const p of assets) hash.update(relative(root,p).replaceAll("\\","/")).update(readFileSync(p));
@@ -74,7 +74,7 @@ async function installPackage(){
   const batch=await Promise.allSettled(missing.slice(i,i+8).map(async ([url,size])=>{
    const response=await fetch(url);
    if(!response.ok)throw new Error('Offline asset download failed.');
-   await cache.put(url,response);
+   await cache.put(url,response.redirected?new Response(await response.arrayBuffer(),{status:response.status,statusText:response.statusText,headers:response.headers}):response);
    remaining-=size;
   }));
   await progress(remaining);

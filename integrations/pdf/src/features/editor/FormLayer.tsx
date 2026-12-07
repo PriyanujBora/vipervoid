@@ -29,7 +29,7 @@ const Field = memo(function Field({ w, box }: { w: Widget; box: { x: number; y: 
     'aria-label': w.fieldName,
     disabled: w.readOnly,
     className:
-      'absolute m-0 border-0 bg-[rgba(59,91,255,0.08)] p-0 outline-none hover:bg-[rgba(59,91,255,0.14)] focus:bg-[rgba(59,91,255,0.12)] focus:ring-2 focus:ring-brand/60 disabled:bg-transparent',
+      'absolute m-0 border-0 bg-[rgba(29,111,73,0.08)] p-0 outline-none hover:bg-[rgba(29,111,73,0.14)] focus:bg-[rgba(29,111,73,0.12)] focus:ring-2 focus:ring-brand/60 disabled:bg-transparent',
   } as const
   // Inputs are laid out at k⁻¹ size and scaled down by k so their font is at least 16px.
   const scaled = {

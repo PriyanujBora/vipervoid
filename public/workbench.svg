@@ -1,5 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#111113"/>
-  <path d="M16 17h12v10h8V17h12v30H36V37h-8v10H16z" fill="#fafafa"/>
-  <rect x="27" y="29" width="10" height="6" rx="1.5" fill="#5e6ad2"/>
+  <defs>
+    <linearGradient id="emerald-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#45c288"/>
+      <stop offset="52%" stop-color="#34a872"/>
+      <stop offset="100%" stop-color="#248557"/>
+    </linearGradient>
+
+    <clipPath id="square-clip">
+      <rect width="64" height="64" rx="12"/>
+    </clipPath>
+
+    <clipPath id="v-clip">
+      <path d="M16.5 16.5H23L32 40.7L41 16.5H47.5L35.2 49.5H28.8L16.5 16.5Z"/>
+    </clipPath>
+
+    <filter id="bg-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+      <feComponentTransfer in="gray" result="sharp">
+        <feFuncR type="linear" slope="1.75" intercept="-0.38"/>
+        <feFuncG type="linear" slope="1.75" intercept="-0.38"/>
+        <feFuncB type="linear" slope="1.75" intercept="-0.38"/>
+      </feComponentTransfer>
+    </filter>
+
+    <filter id="v-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.05" numOctaves="3" seed="27" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.70  0 0 0 0 0.49  0.4 0.4 0.4 0 -0.22" in="noise" result="speck"/>
+      <feComponentTransfer in="speck" result="crisp">
+        <feFuncA type="linear" slope="2.1" intercept="-0.28"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#square-clip)">
+    <rect width="64" height="64" fill="url(#emerald-bg)"/>
+    <rect width="64" height="64" filter="url(#bg-grain)" opacity="0.28" style="mix-blend-mode:overlay"/>
+    <rect width="64" height="64" rx="12" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+  </g>
+
+  <g clip-path="url(#v-clip)">
+    <rect width="64" height="64" fill="#090c0a"/>
+    <rect width="64" height="64" filter="url(#v-grain)" opacity="0.45"/>
+  </g>
 </svg>

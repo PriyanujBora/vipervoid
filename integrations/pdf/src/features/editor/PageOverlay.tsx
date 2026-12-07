@@ -39,7 +39,7 @@ interface Props {
 
 type KEvt = Konva.KonvaEventObject<Event>
 
-const BRAND = 'oklch(0.56 0.22 268)'
+const BRAND = '#1d6f49'
 
 /** Konva group transform that maps page space onto the user-rotated page. */
 function groupTransform(rot: number, w: number, h: number, zoom: number) {

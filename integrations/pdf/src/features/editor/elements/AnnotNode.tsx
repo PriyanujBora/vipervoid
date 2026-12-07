@@ -63,7 +63,7 @@ export const AnnotNode = memo(function AnnotNode({ el, draggable, selected, ...h
       {/* Hit area: the whole box (thin lines and highlights are otherwise hard to grab). */}
       <Rect width={Math.max(6, el.width)} height={Math.max(6, el.height)} fill="rgba(0,0,0,0.001)" />
       <AnnotShape el={el} />
-      {selected && <Rect width={el.width} height={el.height} stroke="oklch(0.56 0.22 268)" strokeWidth={1} dash={[3, 2]} strokeScaleEnabled={false} listening={false} />}
+      {selected && <Rect width={el.width} height={el.height} stroke="#1d6f49" strokeWidth={1} dash={[3, 2]} strokeScaleEnabled={false} listening={false} />}
     </Group>
   )
 })

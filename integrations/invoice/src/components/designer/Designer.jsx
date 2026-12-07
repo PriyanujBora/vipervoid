@@ -8,7 +8,6 @@ import PageProperties from './PageProperties';
 import Properties from './Properties';
 import { ADD_ITEMS, unavailable } from './add-items';
 import Sheet from '../ui/Sheet';
-import ThemeSwitch from '../ui/ThemeSwitch';
 import Tooltip from '../ui/Tooltip';
 import api from '../../api/api';
 import useDesignHistory from '../../hooks/useDesignHistory';
@@ -350,7 +349,7 @@ export default function Designer({ template, business }) {
 
   return (
     <div className="designer">
-      <title>{`${meta.name || 'Template'} · Invoice Maker`}</title>
+      <title>{`${meta.name || 'Template'} · vipervoid`}</title>
       <DiscardChanges dirty={dirty} saving={saving} />
       <header className="designer__bar">
         <Tooltip side="bottom" content="Back to your templates">
@@ -361,8 +360,6 @@ export default function Designer({ template, business }) {
         <input className="designer__name" value={meta.name} maxLength={100} aria-label="Template name" onChange={(event) => changeMeta({ name: event.target.value })} />
         <span className={`designer__status${dirty ? ' is-dirty' : ''}`}>{saving ? 'Saving…' : dirty ? 'Unsaved changes' : 'Saved'}</span>
         <div className="designer__tools">
-          <ThemeSwitch compact />
-          <span className="designer__divider" />
           {!phone && (
             <Tooltip side="bottom" content="Change paper size, currency, or starting bill number">
               <button

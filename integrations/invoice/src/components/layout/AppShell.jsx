@@ -1,8 +1,6 @@
 import { NavLink } from 'react-router';
 import { FileText, LayoutTemplate, Settings, Users } from 'lucide-react';
-import ThemeSwitch from '../ui/ThemeSwitch';
 import useWorkspace from '../../hooks/useWorkspace';
-import entryMark from '../../../assets/entry-mark.svg';
 
 const LINKS = [
   { to: '/', label: 'Bills', icon: FileText },
@@ -11,8 +9,7 @@ const LINKS = [
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
 
-// Every workspace page except the editors: a slim bar on top (links move to a tab bar at the
-// bottom on a phone), the page title, its main action, then the content.
+// Sub-navigation inside the unified vipervoid workspace (links move to a bottom tab bar on phones).
 export default function AppShell({ title, actions, children, narrow = false }) {
   const { user } = useWorkspace();
   const business = user?.business;
@@ -20,28 +17,27 @@ export default function AppShell({ title, actions, children, narrow = false }) {
 
   return (
     <div className="shell">
-      <title>{`${title} · Invoice Maker`}</title>
+      <title>{`${title} · vipervoid`}</title>
       <header className="topbar">
         <div className="topbar__inner">
-          <NavLink to="/" className="brand">
-            {business?.logo ? (
-              <span className="brand__logo" style={{ backgroundImage: `url("${business.logo}")` }} />
-            ) : namedBusiness ? (
-              <span className="brand__mark" aria-hidden="true">{business.name.slice(0, 1).toUpperCase()}</span>
-            ) : (
-              <img className="invoice-brand-mark" src={entryMark} width="31" height="31" alt="" />
-            )}
-            <span className="brand__name">{namedBusiness ? business.name : <>Invoice Maker<span className="brand__dot" aria-hidden="true">.</span></>}</span>
-          </NavLink>
           <nav className="tabs" aria-label="Main">
             {LINKS.map(({ to, label, icon: Icon }) => (
               <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `tabs__link${isActive ? ' is-active' : ''}`}>
-                <Icon size={18} strokeWidth={1.8} />
+                <Icon size={17} strokeWidth={1.8} />
                 <span>{label}</span>
               </NavLink>
             ))}
           </nav>
-          <ThemeSwitch compact className="topbar__theme" />
+          {namedBusiness && (
+            <NavLink to="/settings" className="brand brand--subtle">
+              {business?.logo ? (
+                <span className="brand__logo" style={{ backgroundImage: `url("${business.logo}")` }} />
+              ) : (
+                <span className="brand__mark" aria-hidden="true">{business.name.slice(0, 1).toUpperCase()}</span>
+              )}
+              <span className="brand__name">{business.name}</span>
+            </NavLink>
+          )}
         </div>
       </header>
       <main className={`content${narrow ? ' content--narrow' : ''}`}>

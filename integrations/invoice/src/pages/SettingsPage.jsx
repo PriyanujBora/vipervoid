@@ -4,10 +4,8 @@ import { Trash2 } from 'lucide-react';
 import AppShell from '../components/layout/AppShell';
 import BusinessForm, { businessPayload, emptyBusiness } from '../components/BusinessForm';
 import LoadState from '../components/LoadState';
-import ThemeSwitch from '../components/ui/ThemeSwitch';
 import useApiData from '../hooks/useApiData';
 import useWorkspace from '../hooks/useWorkspace';
-import useTheme from '../hooks/useTheme';
 import useToast from '../hooks/useToast';
 import api from '../api/api';
 import { fileToImageDataUrl } from '../utils/image';
@@ -16,13 +14,11 @@ import { toHost } from '../bridge';
 
 export default function SettingsPage() {
   const { user, setBusiness } = useWorkspace();
-  const { mode: themeMode, resolvedTheme } = useTheme();
   const location = useLocation();
   const toast = useToast();
   const [business, setDraft] = useState({ ...emptyBusiness, ...user.business });
   const [saving, setSaving] = useState(false);
   const items = useApiData(() => api.get('/saved-items'), []);
-  const appearanceNote = themeMode === 'system' ? 'Following your device: ' + resolvedTheme + '.' : 'Using the ' + themeMode + ' appearance.';
 
   useEffect(() => {
     const logo = location.state?.logo;
@@ -75,15 +71,6 @@ export default function SettingsPage() {
           </button>
         </div>
       </form>
-
-      <section className="panel">
-        <div className="panel__head">
-          <h2>Appearance</h2>
-          <p className="muted">Choose how Invoice Maker looks on this device. System follows your device setting.</p>
-        </div>
-        <ThemeSwitch />
-        <p className="muted appearance-note">{appearanceNote}</p>
-      </section>
 
       <section className="panel">
         <div className="panel__head">

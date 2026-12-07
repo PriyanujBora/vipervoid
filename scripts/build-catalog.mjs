@@ -243,6 +243,7 @@ async function main() {
       ...(f.options ? { options: f.options } : {}),
       ...(typeof f.min === 'number' ? { min: f.min } : {}),
       ...(typeof f.max === 'number' ? { max: f.max } : {}),
+      ...(f.step !== undefined ? { step: f.step } : {}),
       ...(f.placeholder ? { placeholder: f.placeholder } : {})
     }));
 
@@ -396,7 +397,7 @@ async function main() {
     '',
     '- [Agent Integration & CLI/MCP Guide](/agents/): Install commands, progressive MCP server setup (`stdio` and streamable HTTP), and schema conventions.',
     '- [Agent Skills Discovery](/.well-known/agent-skills/index.json): RFC 8615 / Agent Skills v0.2.0 manifest with SHA-256 digest.',
-    '- [Full Tool Catalog](/catalog/): Interactive filterable directory of all 542 tools.',
+    '- [Full Tool Catalog](/tools/): Interactive filterable directory of all 542 tools.',
     '',
     '## CLI & MCP Usage',
     '',

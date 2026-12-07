@@ -6,6 +6,8 @@
   overflow: hidden;
   isolation: isolate;
   border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--workspace);
 }
 
 .editor-preview__window {

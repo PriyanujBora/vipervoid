@@ -151,7 +151,7 @@ try {
   assert.equal(rows.length, 13);
   assert.equal(rows.at(-1).split(",").at(-1), "0");
   await go("qr-generator");
-  await page.getByLabel("Content type").selectOption("Text");
+  await page.getByLabel("Content type", { exact: true }).selectOption("Text");
   await page.locator("[name=text]").fill(marker);
   await page.waitForFunction(
     () =>
@@ -173,7 +173,7 @@ try {
     .locator("input[type=file]")
     .first()
     .setInputFiles({ name: "fixture.png", mimeType: "image/png", buffer: qr });
-  await page.getByLabel("Size preset").selectOption("Avatar");
+  await page.getByLabel("Size preset", { exact: true }).selectOption("Avatar");
   await page.getByRole("button", { name: "Export image" }).click();
   const resized = await bytes();
   assert.equal(resized.readUInt32BE(16), 512);

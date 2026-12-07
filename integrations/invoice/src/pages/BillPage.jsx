@@ -59,7 +59,7 @@ function BillDetail({ id }) {
 
   return (
     <div className="bill-page">
-      <title>{`${data?.numberLabel ?? 'Bill'} · Invoice Maker`}</title>
+      <title>{`${data?.numberLabel ?? 'Bill'} · vipervoid`}</title>
       <header className="editor__bar">
         <Link to="/" className="icon-button" aria-label="All bills">
           <ArrowLeft size={20} />

@@ -21,8 +21,8 @@ interface Props extends NodeHandlers {
   onLayout?: (l: LineLayout) => void
 }
 
-const CARET = 'oklch(0.56 0.22 268)'
-const SELECTION = 'rgba(99,102,241,0.28)'
+const CARET = '#1d6f49'
+const SELECTION = 'rgba(29,111,73,0.24)'
 const OVERFLOW = '#ea580c'
 
 /**

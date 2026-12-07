@@ -5,7 +5,6 @@ import FillPanel from './FillPanel';
 import PaperView from '../paper/PaperView';
 import DiscardChanges from '../DiscardChanges';
 import { businessPayload } from '../BusinessForm';
-import ThemeSwitch from '../ui/ThemeSwitch';
 import api from '../../api/api';
 import useWorkspace from '../../hooks/useWorkspace';
 import useMediaQuery, { PHONE_QUERY } from '../../hooks/useMediaQuery';
@@ -226,7 +225,7 @@ export default function BillEditor({ design, business, numberLabel, initial, tem
 
   return (
     <div className={`editor${active ? ' has-panel' : ''}`}>
-      <title>{`${title} · Invoice Maker`}</title>
+      <title>{`${title} · vipervoid`}</title>
       <DiscardChanges dirty={dirty || retryIssue} saving={saving} saved={saved} />
       <header className="editor__bar">
         <button type="button" className="icon-button" aria-label="Back" onClick={leave} disabled={saving}>
@@ -237,7 +236,6 @@ export default function BillEditor({ design, business, numberLabel, initial, tem
           <span>{subtitle}</span>
         </div>
         <span className="editor__total">{bill.total !== null && formatMoney(bill.total, currency)}</span>
-        <ThemeSwitch compact className="editor__theme" />
         <button type="button" className="btn btn--primary" disabled={saving} onClick={save}>
           {saving ? 'Saving…' : retryIssue ? 'Retry save' : 'Save'}
         </button>

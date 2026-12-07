@@ -1,7 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { AlertCircle, ArrowRight, FileUp, History, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { ThemeToggle } from '@/components/theme-toggle'
 import { OpenFailure, openFile, resumeSaved } from '@/lib/open-document'
 import { peekSavedName } from '@/lib/persist'
 import { useSession } from '@/store/session'
@@ -144,32 +143,21 @@ export function Landing() {
   const canDrop = !matchMedia('(pointer: coarse)').matches
 
   return (
-    <div className="relative flex min-h-full flex-col">
-      <span className="absolute top-[max(1.25rem,env(safe-area-inset-top))] left-4 flex h-11 items-center gap-2.5 text-sm font-semibold tracking-tight sm:left-8 lg:left-[max(3rem,calc((100%_-_74rem)/2))]">
-        <span
-          className="grid size-7 place-items-center rounded-md bg-foreground text-[10px] font-bold text-background"
-          aria-hidden
-        >
-          PDF
-        </span>
-        Free PDF Editor
-      </span>
-      <ThemeToggle className="absolute top-[max(1.25rem,env(safe-area-inset-top))] right-4 size-11 rounded-full sm:right-8 md:size-11 lg:right-[max(3rem,calc((100%_-_74rem)/2))]" />
-
-      <main className="mx-auto grid w-full max-w-7xl flex-1 content-center items-center gap-8 px-4 pt-[max(6rem,calc(env(safe-area-inset-top)_+_4.5rem))] pb-8 sm:gap-10 sm:px-8 sm:pb-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 lg:px-12 lg:pb-16">
+    <div className="relative flex min-h-full flex-col bg-background">
+      <main className="mx-auto grid w-full max-w-6xl flex-1 content-center items-center gap-8 px-4 py-8 sm:gap-10 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 lg:px-10">
         <section className="min-w-0">
-          <h1 className="text-[clamp(2.625rem,5vw,4.5rem)] leading-[0.99] font-semibold tracking-[-0.065em] text-balance">
-            Edit PDFs right in your browser.
+          <h1 className="text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.06] font-semibold tracking-[-0.045em] text-balance">
+            Open a PDF to edit on your device.
           </h1>
-          <p className="mt-4 max-w-[37ch] text-base leading-relaxed text-pretty text-muted-foreground sm:mt-5 sm:text-lg">
-            Fix text, fill forms, sign, annotate, or redact. Merge and compress files in the same workspace.
+          <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-pretty text-muted-foreground sm:text-base">
+            Edit existing text, fill forms, sign, annotate, redact, reorder pages, or compress with zero uploads.
           </p>
           <div
             className={cn(
-              'mt-6 max-w-md rounded-2xl border border-dashed bg-muted/35 p-3 transition-colors sm:mt-8 sm:p-4',
+              'mt-6 max-w-md rounded-2xl border border-dashed p-4 transition-colors sm:mt-7 sm:p-5',
               dragging && !loading
                 ? 'border-brand bg-brand/10'
-                : 'pointer-coarse:border-0 pointer-coarse:bg-transparent pointer-coarse:p-0',
+                : 'border-border bg-card pointer-coarse:border-solid',
             )}
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-4">
@@ -177,7 +165,7 @@ export function Landing() {
                 ref={chooseRef}
                 type="button"
                 size="lg"
-                className="h-12 rounded-xl bg-[oklch(0.56_0.22_268)] px-4 text-base text-white hover:bg-[oklch(0.585_0.195_268)] focus-visible:border-transparent focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-[#6f86fa] active:bg-[oklch(0.51_0.23_268)] aria-disabled:cursor-wait aria-disabled:bg-[oklch(0.49_0.11_268)] aria-disabled:hover:bg-[oklch(0.49_0.11_268)] aria-disabled:active:bg-[oklch(0.49_0.11_268)]"
+                className="h-11 rounded-xl bg-brand px-4 text-sm font-semibold text-brand-foreground hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:cursor-wait aria-disabled:opacity-60"
                 aria-disabled={loading}
                 onClick={() => !loading && !opening.current && inputRef.current?.click()}
               >
@@ -192,11 +180,11 @@ export function Landing() {
                 ref={resumeRef}
                 type="button"
                 variant="ghost"
-                className="mt-2 h-11 max-w-full justify-start gap-2 px-2 text-foreground aria-disabled:opacity-55"
+                className="mt-3 h-10 max-w-full justify-start gap-2 rounded-lg px-2.5 text-sm text-foreground hover:bg-muted aria-disabled:opacity-55"
                 aria-disabled={loading}
                 onClick={() => !loading && !opening.current && void run({ kind: 'resume', name: savedName })}
               >
-                <History className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <History className="size-4 shrink-0 text-brand" aria-hidden />
                 <span className="truncate">Continue “{savedName}”</span>
                 <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
               </Button>
@@ -211,9 +199,9 @@ export function Landing() {
               </p>
             )}
           </div>
-          <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground sm:mt-4">
-            <span className="inline-flex items-center gap-2">
-              <ShieldCheck className="size-4 shrink-0" aria-hidden /> Files never leave your device
+          <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground sm:text-sm">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="size-4 shrink-0 text-brand" aria-hidden /> Local processing · zero server uploads
             </span>
             {offlineReady && (
               <strong className="font-semibold text-foreground" data-testid="offline-badge">
@@ -224,12 +212,6 @@ export function Landing() {
         </section>
         <EditorPreview />
       </main>
-
-      <footer className="border-t">
-        <div className="mx-auto max-w-7xl px-4 pt-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] text-sm text-muted-foreground sm:px-8 lg:px-12">
-          <TrustStrip />
-        </div>
-      </footer>
 
       <input
         ref={inputRef}
@@ -263,23 +245,6 @@ export function Landing() {
         </Suspense>
       )}
     </div>
-  )
-}
-
-/** What the app promises, each one checkable (details on /about). */
-function TrustStrip() {
-  return (
-    <ul className="flex flex-wrap items-center gap-x-5 gap-y-2" data-testid="trust">
-      <li>Free forever · no ads, no account</li>
-      <li>
-        <a
-          href="?about=1"
-          className="rounded-sm font-medium text-foreground underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-        >
-          About & privacy
-        </a>
-      </li>
-    </ul>
   )
 }
 

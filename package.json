@@ -12,6 +12,31 @@
   "bin": {
     "vipervoid": "./cli/bin.mjs"
   },
+  "files": [
+    "cli/",
+    "mcp/",
+    "src/",
+    "docs/catalog.json",
+    "skills/",
+    "server.json",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cli",
+    "pdf",
+    "images",
+    "offline",
+    "local-first",
+    "utilities",
+    "vipervoid"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",

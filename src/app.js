@@ -84,7 +84,7 @@ function preferences() {
     localStorage.removeItem('jellykit.preferences');
     const saved = JSON.parse(localStorage.getItem('vipervoid.preferences')) ?? {};
     return {
-      theme: ['system', 'light', 'dark'].includes(saved.theme) ? saved.theme : 'light',
+      theme: ['system', 'light', 'dark'].includes(saved.theme) ? saved.theme : 'dark',
       favorites: Array.isArray(saved.favorites) ? saved.favorites.filter(id => typeof id === 'string') : [],
       recent: Array.isArray(saved.recent) ? saved.recent.filter(id => typeof id === 'string') : [],
       remember: saved.remember !== false,
@@ -93,7 +93,7 @@ function preferences() {
       collapsed: saved.collapsed === true,
     };
   } catch {
-    return { theme: 'light', favorites: [], recent: [], remember: true, locale: 'en', fileRetention: 'off', collapsed: false };
+    return { theme: 'dark', favorites: [], recent: [], remember: true, locale: 'en', fileRetention: 'off', collapsed: false };
   }
 }
 
@@ -113,6 +113,18 @@ section.className = 'toast';
 section.setAttribute('role', 'status');
 section.hidden = true;
 app.after(section);
+const supportFab = document.createElement('a');
+supportFab.className = 'support-fab';
+supportFab.href = 'https://buymeacoffee.com/priyanujbora';
+supportFab.target = '_blank';
+supportFab.rel = 'noopener noreferrer';
+supportFab.setAttribute('aria-label', 'buy me a coffee');
+supportFab.innerHTML = '<span class="support-fab-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span><span class="support-fab-label">buy me a coffee :)</span>';
+section.after(supportFab);
+setTimeout(() => {
+  supportFab.classList.add('is-collapsed');
+  document.documentElement.classList.add('mobile-brand-collapsed');
+}, 3200);
 let toastTimeout;
 let state = { view: 'home', category: '', id: '' };
 let appReady = Promise.resolve();
@@ -274,6 +286,7 @@ function applyPreferences() {
   document.documentElement.lang = prefs.locale;
   document.documentElement.dir = prefs.locale === 'ar' ? 'rtl' : 'ltr';
   document.documentElement.classList.toggle('sidebar-collapsed', prefs.collapsed);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', effectiveTheme() === 'dark' ? '#090c0a' : '#fafafa');
 }
 
 async function changeLocale(locale) {
@@ -476,7 +489,7 @@ function changeMenu(open) {
 }
 
 function brand() {
-  return `<a class="brand" href="${escape(routePath('home'))}" data-nav="home" aria-label="vipervoid" data-tooltip="Go to Workspace"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M5.5 6.5L12 18.5L18.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 6.5L12 12L15 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg></span><span>vipervoid</span></a>`;
+  return `<a class="brand" href="${escape(routePath('home'))}" data-nav="home" aria-label="vipervoid" data-tooltip="Go to Workspace"><span class="brand-full">vipervoid</span><img class="brand-short" src="/workbench.svg" width="26" height="26" alt="" aria-hidden="true"></a>`;
 }
 
 function privacy() {
@@ -573,10 +586,10 @@ function suggestions() {
 }
 
 function starters() {
-  const preferred = [/merge.*pdf|pdf.*merge/i, /compress.*image|image.*compress/i, /format.*json|json.*formatt/i, /^(?:word|character|text).*count/i, /extract.*(?:zip|archive)|(?:zip|archive).*extract|\bunzip\b/i, /resize.*image|image.*resize/i];
-  const matches = preferred.map(pattern => tools.find(tool => pattern.test(tool.title))).filter(Boolean);
+  const ids = ['pdf-editor', 'invoice-generator', 'pdf-merge', 'image-compress', 'json-formatter', 'qr-generator', 'word-counter', 'zip-tool', 'image-resize'];
+  const matches = ids.map(id => named.get(id)).filter(Boolean);
   const diverse = categories.map(category => tools.find(tool => tool.category === category)).filter(Boolean);
-  return [...new Set([...matches, ...diverse, ...tools])].slice(0, 6);
+  return [...new Set([...matches, ...diverse, ...tools])].slice(0, 9);
 }
 
 const textKindLabels = { json: 'JSON', csv: 'CSV', url: 'URL', xml: 'XML', text: 'Text' };
@@ -1443,6 +1456,7 @@ window.addEventListener('vipervoid-offline-change', () => {
   target.tabIndex = target.tagName === 'P' ? -1 : 0;
   target.focus({ preventScroll: true });
 });
+window.addEventListener('vipervoid-open-spotlight', () => { if (state) openSpotlightModal(); });
 desktop.addEventListener('change', () => {
   if (menuOpen) changeMenu(false);
 });

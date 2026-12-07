@@ -1,12 +1,71 @@
-.integrated-page { min-width: 0; }
-.workspace-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 49px; padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); border-bottom: 1px solid var(--rule); background: var(--surface); }
+main:has(.integrated-page) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: calc(100dvh - 64px);
+}
+.integrated-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface);
+}
+.workspace-heading {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 49px;
+  padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
 .workspace-heading h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: 16px; line-height: 1.25; }
 .workspace-heading .back-link { margin: 0; }
 .workspace-heading .button-row { margin: 0; flex-wrap: nowrap; gap: 2px; }
-.workspace-frame { position: relative; height: calc(100dvh - 115px); min-height: 280px; }
-.workspace-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--canvas); }
-.workspace-frame > p { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; background: var(--canvas); color: var(--muted); }
-.integrated-page #editor-result:not(:empty), .integrated-page #editor-error:not(:empty) { margin: 12px; }
+.workspace-frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 280px;
+  background: var(--surface);
+}
+.workspace-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--surface);
+  color-scheme: inherit;
+}
+.workspace-frame > p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+}
+.integrated-page #editor-result:not(:empty),
+.integrated-page #editor-error:not(:empty) {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--rule);
+  background: var(--surface);
+}
 @media (min-width: 840px) {
-  .workspace-frame { height: calc(100dvh - 120px); }
+  main:has(.integrated-page) {
+    height: calc(100dvh - 68px);
+    min-height: calc(100dvh - 68px);
+  }
+}
+@media (max-width: 839px) {
+  .workspace-frame {
+    height: calc(100dvh - 115px);
+  }
 }

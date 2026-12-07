@@ -9,20 +9,28 @@ export function integratedTool(tool) {
   return {
     ...tool, workspace: true, description: config.description, accept: config.accept, fields: [],
     mount(root, context) {
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      const resolveTheme = () => {
+        const preference = document.documentElement.dataset.theme;
+        return preference === 'system' ? (system.matches ? 'dark' : 'light') : (preference === 'dark' ? 'dark' : 'light');
+      };
       const frame = document.createElement('iframe');
       frame.title = config.title;
-      frame.src = '/integrations/' + config.path + '/index.html';
+      frame.style.opacity = '0';
+      frame.style.transition = 'opacity 140ms ease';
+      frame.src = '/integrations/' + config.path + '/index.html?theme=' + resolveTheme();
       frame.allowFullscreen = true;
       const status = document.createElement('p');
       status.setAttribute('role', 'status');
       status.textContent = 'Opening ' + config.title + '…';
-      const system = matchMedia('(prefers-color-scheme: dark)');
       let files = context.files;
       let ready = false;
+      function reveal() {
+        status.remove();
+        frame.style.opacity = '1';
+      }
       function send(type, data = {}) {
-        const preference = document.documentElement.dataset.theme;
-        const theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
-        frame.contentWindow?.postMessage({ type, theme, ...data }, location.origin);
+        frame.contentWindow?.postMessage({ type, theme: resolveTheme(), ...data }, location.origin);
       }
       function changeTheme() {
         if (ready) send('vipervoid:theme');
@@ -36,15 +44,22 @@ export function integratedTool(tool) {
         const data = event.data;
         if (data?.type === 'vipervoid:ready') {
           ready = true;
-          status.remove();
+          reveal();
           send('vipervoid:open', { files });
         } else if (data?.type === 'vipervoid:export' && data.blob instanceof Blob && data.blob.size) {
           context.setResult({ blob: data.blob, filename: data.filename || 'document.pdf' });
           context.remember();
         } else if (data?.type === 'vipervoid:error' && typeof data.message === 'string') {
           context.setError(data.message);
+        } else if (data?.type === 'vipervoid:spotlight') {
+          window.dispatchEvent(new CustomEvent('vipervoid-open-spotlight'));
         }
       }
+      frame.addEventListener('load', () => {
+        setTimeout(() => {
+          if (!ready) reveal();
+        }, 350);
+      }, { once: true });
       const observer = new MutationObserver(changeTheme);
       observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
       system.addEventListener('change', changeTheme);

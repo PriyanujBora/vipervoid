@@ -1,0 +1,30 @@
+{
+  "name": "vipervoid",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "vipervoid.com", "custom_domain": true },
+    { "pattern": "www.vipervoid.com", "custom_domain": true }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/",
+      "/tools/exif-viewer",
+      "/tools/exif-viewer/",
+      "/tools/exif-remover",
+      "/tools/exif-remover/",
+      "/tools/image-palette",
+      "/tools/image-palette/",
+      "/tools/gif-maker-media",
+      "/tools/gif-maker-media/"
+    ]
+  }
+}

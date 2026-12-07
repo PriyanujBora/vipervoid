@@ -24,19 +24,19 @@
   --font-sans: 'Geist Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
 
-  --bg: #f6f8f7;
+  --bg: oklch(.997 .001 155);
   --surface: #fff;
-  --surface-2: #eef3ef;
-  --border: #e1e8e3;
-  --border-strong: #cdd7d0;
-  --text: #111814;
+  --surface-2: oklch(.958 .007 152);
+  --border: oklch(.906 .008 152);
+  --border-strong: oklch(.836 .011 152);
+  --text: oklch(.155 .012 152);
   --text-2: #1c2821;
-  --muted: #5a6b60;
-  --faint: #8b9a90;
+  --muted: oklch(.46 .014 152);
+  --faint: #75857b;
   --accent: #1d6f49;
   --accent-hover: #16593a;
-  --accent-soft: #e8f3ec;
-  --accent-ring: rgb(29 111 73 / 0.18);
+  --accent-soft: #ecf4ef;
+  --accent-ring: rgba(17, 24, 20, 0.22);
   --on-accent: #fcfcfc;
   --spot: rgb(29 111 73 / 0.07);
   --spot-strong: rgb(29 111 73 / 0.13);
@@ -56,24 +56,24 @@
   --whatsapp-hover: #0f766e;
 
   /* App chrome bits that need their own value in dark mode. */
-  --topbar-bg: rgb(255 255 255 / 0.86);
-  --bar-bg: rgb(255 255 255 / 0.9);
-  --control-bg: #f5f5f5;
-  --row-hover: #fafafa;
-  --overlay: rgb(24 24 27 / 0.4);
-  --toast-bg: #18181b;
-  --toast-text: #ffffff;
-  --tooltip-bg: #18181b;
+  --topbar-bg: oklch(.997 .001 155 / 0.92);
+  --bar-bg: oklch(.997 .001 155 / 0.94);
+  --control-bg: oklch(.958 .007 152);
+  --row-hover: oklch(.975 .004 154);
+  --overlay: rgba(5, 11, 8, 0.42);
+  --toast-bg: #101712;
+  --toast-text: #f4f8f5;
+  --tooltip-bg: #101712;
   --tooltip-border: rgb(255 255 255 / 0.12);
-  --tooltip-title: #ffffff;
-  --tooltip-text: #fafafa;
-  --tooltip-muted: #e4e4e7;
+  --tooltip-title: #f4f8f5;
+  --tooltip-text: #f4f8f5;
+  --tooltip-muted: #d4d4d8;
   --tooltip-badge-bg: rgb(255 255 255 / 0.14);
   --tooltip-badge-text: #fde68a;
   --tooltip-code-bg: rgb(255 255 255 / 0.1);
-  --tooltip-code-text: #c7d2fe;
-  --auth-glow: #e0e7ff;
-  --calendar-disabled: #d4d4d8;
+  --tooltip-code-text: #86efac;
+  --auth-glow: #ecf4ef;
+  --calendar-disabled: #c4cdc7;
   --switch-knob: #ffffff;
   --stat-up: #15803d;
   --stat-down: #b45309;
@@ -92,6 +92,8 @@
   line-height: 1.5;
   color: var(--text);
   background: var(--bg);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(17, 24, 20, 0.22) transparent;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
@@ -101,9 +103,9 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #090c0a;
-  --surface: #0e1310;
-  --surface-2: #151d18;
+  --bg: #0e1310;
+  --surface: #131a16;
+  --surface-2: #1a241e;
   --border: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.17);
   --text: #f4f8f5;
@@ -112,8 +114,8 @@
   --faint: #6c7d72;
   --accent: #3cb37c;
   --accent-hover: #4ec48d;
-  --accent-soft: rgba(60, 179, 124, 0.14);
-  --accent-ring: rgb(60 179 124 / 0.22);
+  --accent-soft: rgba(60, 179, 124, 0.11);
+  --accent-ring: rgba(255, 255, 255, 0.22);
   --on-accent: #06180e;
   --success: #4ade80;
   --warning: #fbbf24;
@@ -126,28 +128,29 @@
   --success-border: rgb(74 222 128 / 0.32);
   --success-text: #86efac;
 
-  --topbar-bg: rgb(10 10 10 / 0.86);
-  --bar-bg: rgb(10 10 10 / 0.9);
-  --control-bg: #262626;
-  --row-hover: #171717;
-  --overlay: rgb(0 0 0 / 0.62);
-  --toast-bg: #2a2a33;
-  --toast-text: #fafafa;
-  --tooltip-bg: #2a2a33;
-  --tooltip-border: rgb(255 255 255 / 0.09);
-  --tooltip-title: #ffffff;
-  --tooltip-text: #f4f4f5;
-  --tooltip-muted: #d4d4d8;
-  --tooltip-badge-bg: rgb(255 255 255 / 0.12);
+  --topbar-bg: rgba(14, 19, 16, 0.92);
+  --bar-bg: rgba(14, 19, 16, 0.94);
+  --control-bg: #1a241e;
+  --row-hover: #17211b;
+  --overlay: rgba(0, 0, 0, 0.62);
+  --toast-bg: #17211a;
+  --toast-text: #f4f8f5;
+  --tooltip-bg: #17211a;
+  --tooltip-border: rgba(255, 255, 255, 0.12);
+  --tooltip-title: #f4f8f5;
+  --tooltip-text: #f4f8f5;
+  --tooltip-muted: #a3b3a8;
+  --tooltip-badge-bg: rgba(255, 255, 255, 0.12);
   --tooltip-badge-text: #fde68a;
-  --tooltip-code-bg: rgb(255 255 255 / 0.08);
-  --tooltip-code-text: #c7d2fe;
-  --auth-glow: rgb(49 46 129 / 0.5);
-  --calendar-disabled: #52525b;
+  --tooltip-code-bg: rgba(255, 255, 255, 0.08);
+  --tooltip-code-text: #86efac;
+  --auth-glow: rgba(60, 179, 124, 0.16);
+  --calendar-disabled: #525e57;
   --switch-knob: #f4f4f5;
   --stat-up: #4ade80;
   --stat-down: #fbbf24;
   --add-item-status-bg: rgb(74 222 128 / 0.14);
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 1px 3px rgb(0 0 0 / 0.4), 0 6px 16px rgb(0 0 0 / 0.35);
@@ -159,6 +162,31 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(17, 24, 20, 0.22) transparent;
+}
+
+[data-theme='dark'] *,
+[data-theme='dark'] *::before,
+[data-theme='dark'] *::after {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(17, 24, 20, 0.22);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+[data-theme='dark'] *::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 body {
@@ -476,9 +504,9 @@ textarea.input {
 .topbar__inner {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
   max-width: 1100px;
-  height: 60px;
+  height: 48px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -493,20 +521,31 @@ textarea.input {
   text-decoration: none;
 }
 
+.brand--subtle {
+  margin-left: auto;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.brand--subtle:hover {
+  color: var(--text);
+}
+
 .brand__mark,
 .brand__logo {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
 }
 
 .brand__mark {
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -515,55 +554,29 @@ textarea.input {
 }
 
 .brand__name {
-  font: 400 1.43rem/1 var(--font-display);
-  letter-spacing: -0.028em;
-  max-width: 240px;
+  font: 550 0.875rem/1 var(--font-sans);
+  letter-spacing: -0.01em;
+  max-width: 200px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.invoice-brand-mark {
-  display: block;
-  width: 31px;
-  height: 31px;
-  flex: none;
-}
-
-.brand__dot {
-  color: #4745ad;
-}
-
-[data-theme='dark'] .topbar .brand__dot {
-  color: var(--accent);
-}
-
-@media (max-width: 480px) {
-  .brand__name {
-    font-size: 1.3rem;
-  }
-
-  .invoice-brand-mark {
-    width: 28px;
-    height: 28px;
-  }
-}
-
 .tabs {
   display: flex;
   gap: 4px;
-  margin-left: auto;
+  margin-left: 0;
 }
 
 .tabs__link {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 10px;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 8px;
   color: var(--muted);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 13.5px;
+  font-weight: 550;
   text-decoration: none;
 }
 
@@ -575,6 +588,10 @@ textarea.input {
 .tabs__link.is-active {
   background: var(--surface-2);
   color: var(--text);
+}
+
+.tabs__link.is-active svg {
+  color: var(--accent);
 }
 
 .content {
@@ -4639,6 +4656,11 @@ textarea.spot__input {
   }
 
 
+  /* Keep hidden on phone until named, or show subtly inside topbar */
+  .topbar:not(:has(.brand--subtle)) {
+    display: none;
+  }
+
   .fab {
     position: fixed;
     right: 18px;
@@ -4651,7 +4673,7 @@ textarea.spot__input {
     border-radius: 18px;
     background: var(--accent);
     color: var(--on-accent);
-    box-shadow: 0 8px 24px rgb(79 70 229 / 0.4);
+    box-shadow: 0 8px 24px rgb(29 111 73 / 0.34);
   }
 
   .card-grid {

@@ -2,7 +2,6 @@ import { ArrowLeft, Download, Minimize2, Minus, Plus, Redo2, Undo2 } from 'lucid
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { ThemeToggle } from '@/components/theme-toggle'
 import { closeDocument } from '@/lib/open-document'
 import { cn } from '@/lib/utils'
 import { redo, undo } from '@/store/document'
@@ -127,13 +126,12 @@ export function Toolbar() {
           </Button>
         </IconTip>
         <Separator orientation="vertical" className="mx-1 !h-5" />
-        <ThemeToggle />
         <IconTip label="Compress (make images smaller)">
           <Button variant="ghost" size="icon" className="size-9" onClick={() => useUi.getState().set({ compressOpen: true })} aria-label="Compress" data-testid="compress">
             <Minimize2 />
           </Button>
         </IconTip>
-        <Button className="ml-1 h-9 gap-2 rounded-lg px-4" onClick={() => void downloadPdf()} data-testid="download">
+        <Button className="ml-1 h-9 gap-2 rounded-lg bg-brand px-4 text-brand-foreground hover:bg-brand/90" onClick={() => void downloadPdf()} data-testid="download">
           <Download /> Download
         </Button>
       </div>
@@ -155,10 +153,9 @@ export function MobileTopBar() {
       <Button variant="ghost" size="icon" className="size-11" disabled={!canRedo} onClick={redo} aria-label="Redo">
         <Redo2 />
       </Button>
-      <ThemeToggle />
       <Button
         size="icon"
-        className="mr-1 size-11 rounded-xl"
+        className="mr-1 size-11 rounded-xl bg-brand text-brand-foreground hover:bg-brand/90"
         onClick={() => void downloadPdf()}
         aria-label="Download PDF"
         data-testid="download"

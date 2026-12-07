@@ -59,7 +59,7 @@ export default function About() {
         <header className="flex items-center gap-2 pt-2">
           <Button variant="ghost" className="h-11 gap-2 px-2" asChild>
             <a href="./">
-              <ArrowLeft className="size-4" /> Free PDF Editor
+              <ArrowLeft className="size-4" /> Back to PDF Editor
             </a>
           </Button>
         </header>

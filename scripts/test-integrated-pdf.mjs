@@ -269,6 +269,8 @@ try {
   // 7. Shell actions (favorite + theme toggle) preserve open document & unsaved edits
   await page.locator('[data-action="favorite"]').click()
   await page.locator('[data-nav="settings"]:visible').first().click()
+  await page.locator('#theme').selectOption('light')
+  await frame.locator('html:not(.dark)').waitFor()
   await page.locator('#theme').selectOption('dark')
   await page.locator('[data-action="close-settings"]').click()
   await frame.locator('html.dark').waitFor()

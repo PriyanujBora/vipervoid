@@ -9,13 +9,19 @@ const LEGACY_THEME_KEY = 'jellykit.invoice.theme';
 
 const MODES = new Set(['system', 'light', 'dark']);
 const DARK_QUERY = '(prefers-color-scheme: dark)';
-const DARK_THEME_COLOR = '#0b0b0f';
-const LIGHT_THEME_COLOR = '#f7f7f8';
+const DARK_THEME_COLOR = '#0e1310';
+const LIGHT_THEME_COLOR = '#fafafa';
 
 const systemTheme = () => (window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light');
 
 const storedMode = () => {
   try {
+    const param = new URLSearchParams(location.search).get('theme');
+    if (MODES.has(param)) return param;
+    if (window.parent !== window) {
+      const host = JSON.parse(localStorage.getItem('vipervoid.preferences') || 'null');
+      if (MODES.has(host?.theme)) return host.theme;
+    }
     let value = localStorage.getItem(THEME_STORAGE_KEY);
     const legacy = localStorage.getItem(LEGACY_THEME_KEY);
     if (!MODES.has(value) && MODES.has(legacy)) {
@@ -28,6 +34,14 @@ const storedMode = () => {
     return 'system';
   }
 };
+
+// Synchronize root theme before first React mount so there is zero flash inside vipervoid.
+{
+  const preMode = storedMode();
+  const preResolved = preMode === 'system' ? systemTheme() : preMode;
+  document.documentElement.dataset.theme = preResolved;
+  document.documentElement.dataset.themeMode = preMode;
+}
 
 const initialTheme = () => {
   const attr = document.documentElement.dataset.theme;

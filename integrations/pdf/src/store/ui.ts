@@ -43,6 +43,12 @@ export const clampZoom = (z: number) => (Number.isNaN(z) ? 1 : Math.min(MAX_ZOOM
 
 function initialTheme(): 'light' | 'dark' {
   try {
+    const param = new URLSearchParams(location.search).get('theme')
+    if (param === 'light' || param === 'dark') return param
+    if (window.parent !== window) {
+      const host = JSON.parse(localStorage.getItem('vipervoid.preferences') || 'null')
+      if (host?.theme === 'light' || host?.theme === 'dark') return host.theme
+    }
     let saved = localStorage.getItem('vipervoid:pdf-editor-theme')
     if (saved !== 'light' && saved !== 'dark') {
       saved = localStorage.getItem('vise:pdf-editor-theme') ?? localStorage.getItem('jellykit:pdf-editor-theme')

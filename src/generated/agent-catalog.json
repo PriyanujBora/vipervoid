@@ -27137,12 +27137,12 @@
               "start": {
                 "type": "string",
                 "title": "Start date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "end": {
                 "type": "string",
                 "title": "End date",
-                "default": "2027-01-06"
+                "default": "2027-01-07"
               }
             },
             "additionalProperties": false
@@ -27153,7 +27153,7 @@
         "start": "start",
         "end": "end"
       },
-      "cliExample": "vipervoid run date-difference --opt start=\"2026-12-06\""
+      "cliExample": "vipervoid run date-difference --opt start=\"2026-12-07\""
     },
     {
       "id": "timezone-converter",
@@ -27182,7 +27182,7 @@
               "instant": {
                 "type": "string",
                 "title": "ISO date and time (with offset)",
-                "default": "2026-12-06T12:22:41Z"
+                "default": "2026-12-07T06:58:32Z"
               },
               "a": {
                 "type": "string",
@@ -27204,7 +27204,7 @@
         "a": "a",
         "b": "b"
       },
-      "cliExample": "vipervoid run timezone-converter --opt instant=\"2026-12-06T12:22:41Z\""
+      "cliExample": "vipervoid run timezone-converter --opt instant=\"2026-12-07T06:58:32Z\""
     },
     {
       "id": "resolution-calculator",
@@ -28739,7 +28739,7 @@
               "day": {
                 "type": "string",
                 "title": "Date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               }
             },
             "additionalProperties": false
@@ -28749,7 +28749,7 @@
       "optionAliases": {
         "day": "day"
       },
-      "cliExample": "vipervoid run week-number --opt day=\"2026-12-06\""
+      "cliExample": "vipervoid run week-number --opt day=\"2026-12-07\""
     },
     {
       "id": "iso-8601-formatter",
@@ -28777,7 +28777,7 @@
               "instant": {
                 "type": "string",
                 "title": "ISO date and time (with offset)",
-                "default": "2026-12-06T12:22:41Z"
+                "default": "2026-12-07T06:58:32Z"
               }
             },
             "additionalProperties": false
@@ -28787,7 +28787,7 @@
       "optionAliases": {
         "instant": "instant"
       },
-      "cliExample": "vipervoid run iso-8601-formatter --opt instant=\"2026-12-06T12:22:41Z\""
+      "cliExample": "vipervoid run iso-8601-formatter --opt instant=\"2026-12-07T06:58:32Z\""
     },
     {
       "id": "relative-time",
@@ -28814,7 +28814,7 @@
               "instant": {
                 "type": "string",
                 "title": "ISO date and time (with offset)",
-                "default": "2026-12-06T12:22:41Z"
+                "default": "2026-12-07T06:58:32Z"
               }
             },
             "additionalProperties": false
@@ -28824,7 +28824,7 @@
       "optionAliases": {
         "instant": "instant"
       },
-      "cliExample": "vipervoid run relative-time --opt instant=\"2026-12-06T12:22:41Z\""
+      "cliExample": "vipervoid run relative-time --opt instant=\"2026-12-07T06:58:32Z\""
     },
     {
       "id": "countdown-timer",
@@ -28851,7 +28851,7 @@
               "instant": {
                 "type": "string",
                 "title": "ISO date and time (with offset)",
-                "default": "2026-12-06T12:22:41Z"
+                "default": "2026-12-07T06:58:32Z"
               }
             },
             "additionalProperties": false
@@ -28861,7 +28861,7 @@
       "optionAliases": {
         "instant": "instant"
       },
-      "cliExample": "vipervoid run countdown-timer --opt instant=\"2026-12-06T12:22:41Z\""
+      "cliExample": "vipervoid run countdown-timer --opt instant=\"2026-12-07T06:58:32Z\""
     },
     {
       "id": "duration-calculator",
@@ -28942,12 +28942,12 @@
               "start": {
                 "type": "string",
                 "title": "Start date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "end": {
                 "type": "string",
                 "title": "End date",
-                "default": "2027-01-06"
+                "default": "2027-01-07"
               },
               "holidays": {
                 "type": "string",
@@ -28972,7 +28972,7 @@
         "holidays": "holidays",
         "offset": "offset"
       },
-      "cliExample": "vipervoid run working-days --opt start=\"2026-12-06\""
+      "cliExample": "vipervoid run working-days --opt start=\"2026-12-07\""
     },
     {
       "id": "add-days",
@@ -29000,7 +29000,7 @@
               "day": {
                 "type": "string",
                 "title": "Date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "n": {
                 "type": "number",
@@ -29018,7 +29018,7 @@
         "day": "day",
         "n": "n"
       },
-      "cliExample": "vipervoid run add-days --opt day=\"2026-12-06\""
+      "cliExample": "vipervoid run add-days --opt day=\"2026-12-07\""
     },
     {
       "id": "random-number",
@@ -29671,7 +29671,7 @@
               "asof": {
                 "type": "string",
                 "title": "As of",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               }
             },
             "additionalProperties": false
@@ -30289,12 +30289,12 @@
               "issued": {
                 "type": "string",
                 "title": "Issue date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "effective": {
                 "type": "string",
                 "title": "Due date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "paper": {
                 "type": "string",
@@ -30427,12 +30427,12 @@
               "issued": {
                 "type": "string",
                 "title": "Issue date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "effective": {
                 "type": "string",
                 "title": "Payment date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "paper": {
                 "type": "string",
@@ -30572,12 +30572,12 @@
               "issued": {
                 "type": "string",
                 "title": "Issue date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "effective": {
                 "type": "string",
                 "title": "Valid through",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "paper": {
                 "type": "string",
@@ -30711,12 +30711,12 @@
               "issued": {
                 "type": "string",
                 "title": "Issue date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "effective": {
                 "type": "string",
                 "title": "Due date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "paper": {
                 "type": "string",
@@ -30849,12 +30849,12 @@
               "issued": {
                 "type": "string",
                 "title": "Issue date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "effective": {
                 "type": "string",
                 "title": "Period ending",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "paper": {
                 "type": "string",
@@ -30946,12 +30946,12 @@
               "issued": {
                 "type": "string",
                 "title": "Issue date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "effective": {
                 "type": "string",
                 "title": "Ship date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "paper": {
                 "type": "string",
@@ -31493,12 +31493,12 @@
               "issued": {
                 "type": "string",
                 "title": "Issue date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "effective": {
                 "type": "string",
                 "title": "Due date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "paper": {
                 "type": "string",
@@ -31632,12 +31632,12 @@
               "issued": {
                 "type": "string",
                 "title": "Issue date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "effective": {
                 "type": "string",
                 "title": "Delivery date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "paper": {
                 "type": "string",
@@ -31770,12 +31770,12 @@
               "issued": {
                 "type": "string",
                 "title": "Issue date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "effective": {
                 "type": "string",
                 "title": "Valid through",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "paper": {
                 "type": "string",
@@ -31908,12 +31908,12 @@
               "issued": {
                 "type": "string",
                 "title": "Issue date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "effective": {
                 "type": "string",
                 "title": "Credit date",
-                "default": "2026-12-06"
+                "default": "2026-12-07"
               },
               "paper": {
                 "type": "string",
