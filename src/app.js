@@ -160,6 +160,7 @@ let extraPagesMod;
 let toolIconsMod;
 let spotlightMod;
 let fileQueueMod;
+let resultEnhanceMod;
 
 const fileExtAliases = [['jpg', 'jpeg'], ['tif', 'tiff'], ['heif', 'heic']];
 function acceptsFile(entry, accepts = []) {
@@ -378,9 +379,19 @@ function urlFor(view, id, option) {
 }
 
 function clearOutput() {
+  resultEnhanceMod?.cleanupResultEnhancements?.();
   if (outputUrl) URL.revokeObjectURL(outputUrl);
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   output = outputUrl = previewUrl = undefined;
+}
+
+function enhanceActiveResult() {
+  const node = app.querySelector('#result');
+  if (!output || !node) return;
+  import('./result-enhance.js').then(m => {
+    resultEnhanceMod = m;
+    m.enhanceResult({ root: node, output, outputUrl, previewUrl, files, formatSize, icon });
+  }).catch(() => {});
 }
 
 async function applyRoute(focus = false, preserveInput = false) {
@@ -935,6 +946,10 @@ function render({ keepEditor = false, resetWorkspace = false } = {}) {
       if (prevView !== state.view) m.animateGrid(app.querySelector('main'));
     }).catch(() => {});
   }
+  if (files.length && fileQueueMod && app.querySelector('.file-list')) {
+    fileQueueMod.bindDragReorder({ app, files, commit: () => { clearOutput(); generation++; working = false; render(); } });
+  }
+  if (output) enhanceActiveResult();
 }
 
 function storeResult(result) {
@@ -1009,6 +1024,7 @@ async function mountEditor(toolMeta, editor) {
           storeResult(result);
           setError('');
           resultNode.innerHTML = outputPanel();
+          enhanceActiveResult();
           if (!tool.workspace) resultNode.querySelector('#result')?.focus();
         } catch (problem) {
           setError(problem.message);
@@ -1031,10 +1047,13 @@ async function addFiles(incoming, rememberInput = true) {
     const [{ detectFile }, fq] = await Promise.all([import('./detect.js'), import('./file-queue.js')]);
     fileQueueMod = fq;
     const kinds = await Promise.all(incoming.map(detectFile));
-    fq.prepareEntries(kinds, entry => {
-      const idx = files.indexOf(entry);
-      const meta = idx < 0 ? null : app.querySelector(`[data-file-metadata="${idx}"]`);
-      if (meta) meta.textContent = fq.formatMetadata(entry, formatSize);
+    fq.prepareEntries(kinds, {
+      onUpdate: entry => {
+        const idx = files.indexOf(entry);
+        const meta = idx < 0 ? null : app.querySelector(`[data-file-metadata="${idx}"]`);
+        if (meta) meta.textContent = fq.formatMetadata(entry, formatSize);
+      },
+      onThumb: entry => fq.patchThumb(app, entry),
     });
     for (const entry of kinds) files.push(entry);
     intake = 'files';
@@ -1341,6 +1360,20 @@ app.addEventListener('click', event => {
     case 'remove': fileQueueMod?.revokeEntries(files.splice(Number(button.dataset.index), 1)); clearOutput(); generation++; working = false; render(); break;
     case 'preview-file':
       fileQueueMod?.openFileLightbox({ files, index: Number(button.dataset.index), icon, escape, formatSize, opener: button });
+      break;
+    case 'toggle-audio':
+      fileQueueMod?.toggleInlineAudio({ app, files, index: Number(button.dataset.index) });
+      break;
+    case 'reverse-files':
+      fileQueueMod?.animateReverse({ app, files, commit: () => { clearOutput(); generation++; working = false; render(); } });
+      break;
+    case 'clear-files-queue':
+      fileQueueMod?.revokeEntries(files);
+      files = [];
+      clearOutput();
+      generation++;
+      working = false;
+      render();
       break;
     case 'up':
     case 'down':

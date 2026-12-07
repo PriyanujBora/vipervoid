@@ -1,6 +1,11 @@
 const enhancedColors = new WeakSet();
 const enhancedRanges = new WeakSet();
+const enhancedPasswords = new WeakSet();
+const enhancedTextInputs = new WeakSet();
 let closeActiveColor = null;
+
+const EYE_OPEN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
 
 const QUICK_SWATCHES = [
   '#1d6f49', '#2bd06d', '#0ea5e9', '#3b82f6',
@@ -491,17 +496,100 @@ function enhanceColor(input) {
   syncTrigger();
 }
 
+function enhancePassword(input) {
+  if (!(input instanceof HTMLInputElement) || input.type !== 'password' || enhancedPasswords.has(input) || input.closest('.jk-pw-wrap')) {
+    return;
+  }
+  enhancedPasswords.add(input);
+  const wrap = document.createElement('span');
+  wrap.className = 'jk-pw-wrap';
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'jk-pw-toggle';
+  toggle.setAttribute('aria-label', 'Show password');
+  toggle.setAttribute('aria-pressed', 'false');
+  toggle.innerHTML = EYE_OPEN_SVG;
+
+  input.parentNode.insertBefore(wrap, input);
+  wrap.append(input, toggle);
+
+  toggle.addEventListener('click', () => {
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    toggle.setAttribute('aria-pressed', String(show));
+    toggle.innerHTML = show ? EYE_OFF_SVG : EYE_OPEN_SVG;
+    input.focus({ preventScroll: true });
+  });
+}
+
+function enhanceTextInput(textarea) {
+  if (!(textarea instanceof HTMLTextAreaElement) || textarea.id !== 'text-input' || enhancedTextInputs.has(textarea)) {
+    return;
+  }
+  const controlsWrap = textarea.closest('.text-controls');
+  if (!controlsWrap || controlsWrap.querySelector('.jk-text-stats')) return;
+  enhancedTextInputs.add(textarea);
+
+  const bar = document.createElement('div');
+  bar.className = 'jk-text-stats';
+  const meta = document.createElement('span');
+  const clearBtn = document.createElement('button');
+  clearBtn.type = 'button';
+  clearBtn.className = 'queue-chip-btn';
+  clearBtn.textContent = 'Clear';
+
+  const sync = () => {
+    const val = textarea.value;
+    const chars = val.length;
+    const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+    const lines = val ? val.split(/\r?\n/).length : 0;
+    meta.textContent = `${chars.toLocaleString()} chars · ${words.toLocaleString()} words · ${lines.toLocaleString()} ${lines === 1 ? 'line' : 'lines'}`;
+    clearBtn.hidden = !chars;
+  };
+
+  clearBtn.addEventListener('click', () => {
+    textarea.value = '';
+    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+    textarea.focus({ preventScroll: true });
+  });
+
+  bar.append(meta, clearBtn);
+  const hostLabel = textarea.closest('label.input-label');
+  if (hostLabel) hostLabel.after(bar);
+  else textarea.after(bar);
+
+  textarea.addEventListener('input', sync);
+  sync();
+}
+
 export function initCustomControls(root = document.body) {
   const scan = node => {
     if (!(node instanceof Element)) return;
     if (node.tagName === 'INPUT') {
       if (node.type === 'color') enhanceColor(node);
       else if (node.type === 'range') enhanceRange(node);
+      else if (node.type === 'password') enhancePassword(node);
+    } else if (node.tagName === 'TEXTAREA' && node.id === 'text-input') {
+      enhanceTextInput(node);
     }
     for (const el of node.querySelectorAll('input[type="color"]')) enhanceColor(el);
     for (const el of node.querySelectorAll('input[type="range"]')) enhanceRange(el);
+    for (const el of node.querySelectorAll('input[type="password"]')) enhancePassword(el);
+    const ti = node.querySelector('#text-input');
+    if (ti) enhanceTextInput(ti);
   };
   scan(root);
+  const onKeyDown = event => {
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+      const form = event.target?.closest?.('#tool-form');
+      if (form && !form.querySelector('#run-tool')?.disabled) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    }
+  };
+  root.addEventListener('keydown', onKeyDown);
   const observer = new MutationObserver(mutations => {
     for (const mutation of mutations) {
       if (mutation.type === 'attributes') scan(mutation.target);
@@ -511,6 +599,7 @@ export function initCustomControls(root = document.body) {
   observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['type'] });
   return () => {
     closeActiveColor?.(false);
+    root.removeEventListener('keydown', onKeyDown);
     observer.disconnect();
   };
 }
